@@ -1,3 +1,3 @@
 # Plivra CMS
 
-Local development workspace. See the [MIT license](LICENSE).
+NestJS API and Next.js admin. See the [MIT license](LICENSE).
