@@ -1,5 +1,6 @@
 import { MediaResource } from './media-resource';
 import { RolesResource } from './roles-resource';
+import { SeoResource } from './seo-resource';
 import { TokensResource } from './tokens-resource';
 import type {
   AddFieldBody,
@@ -125,6 +126,10 @@ export class PlivraClient {
 
   get health(): HealthResource {
     return new HealthResource(this);
+  }
+
+  get seo(): SeoResource {
+    return new SeoResource(this);
   }
 }
 
