@@ -1,3 +1,4 @@
+import { LocalesResource } from './locales-resource';
 import { MediaResource } from './media-resource';
 import { RolesResource } from './roles-resource';
 import { SeoResource } from './seo-resource';
@@ -130,6 +131,10 @@ export class PlivraClient {
 
   get seo(): SeoResource {
     return new SeoResource(this);
+  }
+
+  get locales(): LocalesResource {
+    return new LocalesResource(this);
   }
 }
 

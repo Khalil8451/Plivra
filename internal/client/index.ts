@@ -1,5 +1,11 @@
 export { PlivraClient } from './client';
 export type {
+  CreateLocaleBody,
+  LocaleSummary,
+  TextDirection,
+  UpdateLocaleBody,
+} from './locale-types';
+export type {
   AddFieldBody,
   ApiListResponse,
   ApiResponse,
