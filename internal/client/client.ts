@@ -1,4 +1,6 @@
 import { MediaResource } from './media-resource';
+import { RolesResource } from './roles-resource';
+import { TokensResource } from './tokens-resource';
 import type {
   AddFieldBody,
   ApiListResponse,
@@ -18,6 +20,7 @@ import type {
   UpdateEntryBody,
   UpdateFieldBody,
 } from './types';
+import { UsersResource } from './users-resource';
 
 interface RequestOptions {
   method?: string;
@@ -106,6 +109,18 @@ export class PlivraClient {
 
   get media(): MediaResource {
     return new MediaResource(this);
+  }
+
+  get users(): UsersResource {
+    return new UsersResource(this);
+  }
+
+  get roles(): RolesResource {
+    return new RolesResource(this);
+  }
+
+  get tokens(): TokensResource {
+    return new TokensResource(this);
   }
 
   get health(): HealthResource {
