@@ -164,6 +164,8 @@ export interface EntryListParams {
   order?: 'asc' | 'desc';
 }
 
+export type { ContentEntryVersion, VersionListParams } from './content-version-types';
+
 /* ── Media ───────────────────────────────────────────────── */
 
 export interface MediaUsage {
