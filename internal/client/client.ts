@@ -1,3 +1,4 @@
+import { AgentTokensResource } from './agent-tokens-resource';
 import { AuthResource, ContentTypesResource, HealthResource } from './content-types-resource';
 import { LocalesResource } from './locales-resource';
 import { MediaResource } from './media-resource';
@@ -92,6 +93,10 @@ export class PlivraClient {
     const json = (await res.json()) as unknown;
     if (!res.ok) throw this.buildError(json, res.status);
     return json as T;
+  }
+
+  get agentTokens(): AgentTokensResource {
+    return new AgentTokensResource(this);
   }
 
   get auth(): AuthResource {
