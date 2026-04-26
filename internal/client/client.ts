@@ -1,31 +1,25 @@
+import { AuthResource, ContentTypesResource, HealthResource } from './content-types-resource';
 import { LocalesResource } from './locales-resource';
 import { MediaResource } from './media-resource';
 import { RolesResource } from './roles-resource';
 import { SeoResource } from './seo-resource';
 import { TokensResource } from './tokens-resource';
 import type {
-  AddFieldBody,
   ApiListResponse,
   ApiResponse,
   BulkActionBody,
   ContentEntryDetail,
   ContentEntrySummary,
   ContentEntryVersion,
-  ContentField,
-  ContentTypeDetail,
-  ContentTypeSummary,
-  CreateContentTypeBody,
   CreateEntryBody,
   EntryListParams,
   PlivraClientOptions,
-  ReorderFieldsBody,
   SchedulePublishBody,
-  UpdateContentTypeBody,
   UpdateEntryBody,
-  UpdateFieldBody,
   VersionListParams,
 } from './types';
 import { UsersResource } from './users-resource';
+import { WebhooksResource } from './webhooks-resource';
 
 interface RequestOptions {
   method?: string;
@@ -128,6 +122,10 @@ export class PlivraClient {
     return new TokensResource(this);
   }
 
+  get webhooks(): WebhooksResource {
+    return new WebhooksResource(this);
+  }
+
   get health(): HealthResource {
     return new HealthResource(this);
   }
@@ -138,77 +136,6 @@ export class PlivraClient {
 
   get locales(): LocalesResource {
     return new LocalesResource(this);
-  }
-}
-
-class AuthResource {
-  constructor(private readonly client: PlivraClient) {}
-
-  login(email: string, password: string): Promise<unknown> {
-    return this.client.request('/api/v1/auth/login', { method: 'POST', body: { email, password } });
-  }
-
-  refresh(refreshToken: string): Promise<unknown> {
-    return this.client.request('/api/v1/auth/refresh', { method: 'POST', body: { refreshToken } });
-  }
-
-  me(): Promise<unknown> {
-    return this.client.request('/api/v1/auth/me');
-  }
-}
-
-class ContentTypesResource {
-  constructor(private readonly client: PlivraClient) {}
-
-  list(): Promise<ApiListResponse<ContentTypeSummary>> {
-    return this.client.request('/api/v1/content-types');
-  }
-
-  get(name: string): Promise<ApiResponse<ContentTypeDetail>> {
-    return this.client.request(`/api/v1/content-types/${name}`);
-  }
-
-  create(data: CreateContentTypeBody): Promise<ApiResponse<ContentTypeDetail>> {
-    return this.client.request('/api/v1/content-types', { method: 'POST', body: data });
-  }
-
-  update(name: string, data: UpdateContentTypeBody): Promise<ApiResponse<ContentTypeDetail>> {
-    return this.client.request(`/api/v1/content-types/${name}`, { method: 'PATCH', body: data });
-  }
-
-  delete(name: string): Promise<void> {
-    return this.client.request(`/api/v1/content-types/${name}`, { method: 'DELETE' });
-  }
-
-  addField(name: string, data: AddFieldBody): Promise<ApiResponse<ContentField>> {
-    return this.client.request(`/api/v1/content-types/${name}/fields`, {
-      method: 'POST',
-      body: data,
-    });
-  }
-
-  updateField(
-    name: string,
-    fieldName: string,
-    data: UpdateFieldBody,
-  ): Promise<ApiResponse<ContentField>> {
-    return this.client.request(`/api/v1/content-types/${name}/fields/${fieldName}`, {
-      method: 'PATCH',
-      body: data,
-    });
-  }
-
-  deleteField(name: string, fieldName: string): Promise<void> {
-    return this.client.request(`/api/v1/content-types/${name}/fields/${fieldName}`, {
-      method: 'DELETE',
-    });
-  }
-
-  reorderFields(name: string, data: ReorderFieldsBody): Promise<ApiResponse<ContentTypeDetail>> {
-    return this.client.request(`/api/v1/content-types/${name}/fields/reorder`, {
-      method: 'PATCH',
-      body: data,
-    });
   }
 }
 
@@ -344,13 +271,5 @@ class ContentResource {
       `/api/v1/content-types/${typeSlug}/entries/${id}/versions/${versionId}/revert`,
       { method: 'POST' },
     );
-  }
-}
-
-class HealthResource {
-  constructor(private readonly client: PlivraClient) {}
-
-  check(): Promise<unknown> {
-    return this.client.request('/api/v1/health');
   }
 }
