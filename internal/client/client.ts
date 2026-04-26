@@ -2,6 +2,7 @@ import { AgentTokensResource } from './agent-tokens-resource';
 import { AuthResource, ContentTypesResource, HealthResource } from './content-types-resource';
 import { LocalesResource } from './locales-resource';
 import { MediaResource } from './media-resource';
+import { PluginsResource } from './plugins-resource';
 import { RolesResource } from './roles-resource';
 import { SeoResource } from './seo-resource';
 import { TokensResource } from './tokens-resource';
@@ -101,6 +102,10 @@ export class PlivraClient {
 
   get auth(): AuthResource {
     return new AuthResource(this);
+  }
+
+  get plugins(): PluginsResource {
+    return new PluginsResource(this);
   }
 
   get contentTypes(): ContentTypesResource {

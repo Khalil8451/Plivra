@@ -5,6 +5,8 @@ export type {
   TextDirection,
   UpdateLocaleBody,
 } from './locale-types';
+export type { PluginRecord } from './plugin-types';
+export { PluginsResource } from './plugins-resource';
 export type {
   AddFieldBody,
   AgentTokenCreated,
