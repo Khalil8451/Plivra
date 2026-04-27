@@ -4,6 +4,7 @@ node_modules
 **/dist
 **/.turbo
 .git
+.github
 docs
 *.md
 **/*.log
