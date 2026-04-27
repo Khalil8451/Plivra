@@ -38,6 +38,13 @@ export type { PluginRecord } from './plugin-types';
 export { PluginsResource } from './plugins-resource';
 export { RolesResource } from './roles-resource';
 export { SeoResource } from './seo-resource';
+export { SettingsResource } from './settings-resource';
+export type {
+  GlobalSetting,
+  SettingPatchEntry,
+  TestSmtpBody,
+  UpdateSettingsBody,
+} from './settings-types';
 export { TokensResource } from './tokens-resource';
 export { TrashResource } from './trash-resource';
 export type { TrashListParams, TrashListResponse, TrashModel, TrashedItem } from './trash-types';

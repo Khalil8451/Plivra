@@ -7,6 +7,7 @@ import { MenusResource } from './menus-resource';
 import { PluginsResource } from './plugins-resource';
 import { RolesResource } from './roles-resource';
 import { SeoResource } from './seo-resource';
+import { SettingsResource } from './settings-resource';
 import { TokensResource } from './tokens-resource';
 import { TrashResource } from './trash-resource';
 import type {
@@ -171,6 +172,10 @@ export class PlivraClient {
 
   get versions(): VersionsResource {
     return new VersionsResource(this);
+  }
+
+  get settings(): SettingsResource {
+    return new SettingsResource(this);
   }
 }
 
