@@ -1,4 +1,4 @@
-import type { ContentEntrySummary, ContentEntryDetail } from '@internal/client';
+import type { ContentEntryDetail, ContentEntrySummary } from '@internal/client';
 
 /** Shape of a blog post's `data` field */
 export interface PostData {
