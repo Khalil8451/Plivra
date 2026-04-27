@@ -1,4 +1,11 @@
 export { AgentTokensResource } from './agent-tokens-resource';
+export { AuditResource } from './audit-resource';
+export type {
+  AuditLogEntry,
+  AuditLogListParams,
+  AuditLogListResponse,
+  AuditLogMeta,
+} from './audit-types';
 export { PlivraClient } from './client';
 export type {
   CreateFormBody,
