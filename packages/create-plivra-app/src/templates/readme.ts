@@ -37,7 +37,7 @@ open http://localhost:3001/admin
 │   └── admin/             # Next.js admin panel
 {{#if includeFrontend}}│   └── web/               # Next.js {{frontendStarter}} frontend
 {{/if}}├── packages/
-│   └── sdk/               # @plivra/sdk — typed API client
+│   └── sdk/               # @plivra-cms/sdk — typed API client
 ├── plugins/               # Installed Plivra plugins
 ├── docker-compose.yml
 ├── .env.example

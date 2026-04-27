@@ -1,5 +1,5 @@
 {
-  "name": "@plivra/sdk",
+  "name": "@plivra-cms/sdk",
   "version": "0.3.0",
   "description": "Official TypeScript SDK for the Plivra CMS API",
   "license": "MIT",

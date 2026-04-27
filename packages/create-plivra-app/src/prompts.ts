@@ -136,8 +136,8 @@ async function promptDeployment(): Promise<{
       message: 'Include frontend starter?',
       options: [
         { value: 'none', label: 'None' },
-        { value: 'blog', label: 'Blog template', hint: 'Next.js + @plivra/sdk + ISR' },
-        { value: 'docs', label: 'Docs template', hint: 'Next.js + @plivra/sdk + MDX' },
+        { value: 'blog', label: 'Blog template', hint: 'Next.js + @plivra-cms/sdk + ISR' },
+        { value: 'docs', label: 'Docs template', hint: 'Next.js + @plivra-cms/sdk + MDX' },
       ],
     }),
   ) as FrontendStarter;
