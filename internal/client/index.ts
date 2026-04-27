@@ -19,6 +19,19 @@ export type {
   TextDirection,
   UpdateLocaleBody,
 } from './locale-types';
+export type {
+  CreateMenuBody,
+  CreateMenuItemBody,
+  MenuDetail,
+  MenuItemSummary,
+  MenuLinkType,
+  MenuSummary,
+  ReorderItem,
+  ReorderMenuItemsBody,
+  UpdateMenuBody,
+  UpdateMenuItemBody,
+} from './menu-types';
+export { MenusResource } from './menus-resource';
 export type { PluginRecord } from './plugin-types';
 export { PluginsResource } from './plugins-resource';
 export type {

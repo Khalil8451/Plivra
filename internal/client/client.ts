@@ -3,6 +3,7 @@ import { AuthResource, ContentTypesResource, HealthResource } from './content-ty
 import { FormsResource } from './forms-resource';
 import { LocalesResource } from './locales-resource';
 import { MediaResource } from './media-resource';
+import { MenusResource } from './menus-resource';
 import { PluginsResource } from './plugins-resource';
 import { RolesResource } from './roles-resource';
 import { SeoResource } from './seo-resource';
@@ -147,6 +148,10 @@ export class PlivraClient {
 
   get forms(): FormsResource {
     return new FormsResource(this);
+  }
+
+  get menus(): MenusResource {
+    return new MenusResource(this);
   }
 
   get locales(): LocalesResource {
