@@ -1,0 +1,71 @@
+# Render Blueprint for Plivra CMS
+#
+# Provisions: API (web service), Admin (web service), Postgres, Redis.
+# After deploy, set JWT_SECRET and CORS_ORIGINS in the Render dashboard.
+
+services:
+  # ── API ───────────────────────────────────────────────────────────────────
+  - type: web
+    name: plivra-api
+    runtime: docker
+    dockerfilePath: apps/api/Dockerfile
+    dockerContext: .
+    plan: free
+    healthCheckPath: /api/v1/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: '3000'
+      - key: DATABASE_URL
+        fromDatabase:
+          name: plivra-postgres
+          property: connectionString
+      - key: REDIS_URL
+        fromService:
+          name: plivra-redis
+          type: redis
+          property: connectionString
+      # Required — set in Render dashboard after deploy
+      - key: JWT_SECRET
+        generateValue: true
+      - key: CORS_ORIGINS
+        value: '*'
+      - key: STORAGE_PROVIDER
+        value: local
+      - key: STORAGE_LOCAL_DIR
+        value: /tmp/plivra-uploads
+      - key: STORAGE_LOCAL_URL
+        value: https://plivra-api.onrender.com/uploads
+
+  # ── Admin ─────────────────────────────────────────────────────────────────
+  - type: web
+    name: plivra-admin
+    runtime: docker
+    dockerfilePath: apps/admin/Dockerfile
+    dockerContext: .
+    plan: free
+    healthCheckPath: /admin
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: '3001'
+      - key: NEXT_PUBLIC_API_URL
+        fromService:
+          name: plivra-api
+          type: web
+          envVarKey: RENDER_EXTERNAL_URL
+
+  # ── Redis ─────────────────────────────────────────────────────────────────
+  - type: redis
+    name: plivra-redis
+    plan: free
+    ipAllowList: []
+
+databases:
+  # ── Postgres ──────────────────────────────────────────────────────────────
+  - name: plivra-postgres
+    plan: free
+    databaseName: plivra_db
+    user: plivra
