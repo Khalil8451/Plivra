@@ -2,7 +2,12 @@
 
 import { createApiClient } from '@/lib/api';
 import { useSession } from '@/lib/session';
-import type { MediaFileDetail, MediaFileSummary, MediaFolder, MediaListParams } from '@internal/client';
+import type {
+  MediaFileDetail,
+  MediaFileSummary,
+  MediaFolder,
+  MediaListParams,
+} from '@internal/client';
 import { useCallback, useEffect, useState } from 'react';
 
 export interface UseMediaLibraryReturn {
