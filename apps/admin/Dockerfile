@@ -9,7 +9,8 @@ RUN pnpm install --frozen-lockfile --filter @plivra/admin...
 # ── Stage 2: build ─────────────────────────────────────────────────────────────
 FROM deps AS builder
 COPY . .
-RUN pnpm --filter @plivra/admin run build
+RUN pnpm --filter @plivra/admin run build && \
+    mkdir -p /app/apps/admin/public
 
 # ── Stage 3: production image ──────────────────────────────────────────────────
 FROM node:20-alpine AS runner
