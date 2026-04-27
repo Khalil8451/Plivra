@@ -24,6 +24,7 @@ import type {
   VersionListParams,
 } from './types';
 import { UsersResource } from './users-resource';
+import { VersionsResource } from './versions-resource';
 import { WebhooksResource } from './webhooks-resource';
 
 interface RequestOptions {
@@ -161,6 +162,15 @@ export class PlivraClient {
 
   get trash(): TrashResource {
     return new TrashResource(this);
+  }
+
+  /** @alias tokens — API token management */
+  get apiTokens(): TokensResource {
+    return new TokensResource(this);
+  }
+
+  get versions(): VersionsResource {
+    return new VersionsResource(this);
   }
 }
 

@@ -1,3 +1,4 @@
+export { AgentTokensResource } from './agent-tokens-resource';
 export { PlivraClient } from './client';
 export type {
   CreateFormBody,
@@ -19,6 +20,7 @@ export type {
   TextDirection,
   UpdateLocaleBody,
 } from './locale-types';
+export { LocalesResource } from './locales-resource';
 export type {
   CreateMenuBody,
   CreateMenuItemBody,
@@ -34,6 +36,9 @@ export type {
 export { MenusResource } from './menus-resource';
 export type { PluginRecord } from './plugin-types';
 export { PluginsResource } from './plugins-resource';
+export { RolesResource } from './roles-resource';
+export { SeoResource } from './seo-resource';
+export { TokensResource } from './tokens-resource';
 export { TrashResource } from './trash-resource';
 export type { TrashListParams, TrashListResponse, TrashModel, TrashedItem } from './trash-types';
 export type {
@@ -94,6 +99,8 @@ export type {
   UserSummary,
   VersionListParams,
 } from './types';
+export { UsersResource } from './users-resource';
+export { VersionsResource } from './versions-resource';
 export { WebhooksResource } from './webhooks-resource';
 export type {
   CreateWebhookBody,
