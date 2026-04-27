@@ -88,28 +88,28 @@ plivra.setAccessToken(token);
 
 The client exposes a resource for every Plivra API domain:
 
-| Resource | Description |
-|---|---|
+| Resource             | Description                                      |
+| -------------------- | ------------------------------------------------ |
 | `plivra.entries(type)` | CRUD for content entries, versioning, scheduling |
-| `plivra.contentTypes` | Manage content type schemas |
-| `plivra.media` | Upload and manage media files |
-| `plivra.seo` | Per-entry SEO metadata |
-| `plivra.forms` | Form definitions and submissions |
-| `plivra.menus` | Navigation menu management |
-| `plivra.locales` | Internationalisation and locale config |
-| `plivra.users` | User management |
-| `plivra.roles` | Role and permission management |
-| `plivra.webhooks` | Webhook registration and management |
-| `plivra.plugins` | Plugin registry |
-| `plivra.tokens` | API token management |
-| `plivra.agentTokens` | MCP / AI agent token management |
-| `plivra.audit` | Audit log queries |
-| `plivra.dashboard` | Dashboard stats and activity |
-| `plivra.settings` | Global CMS settings |
-| `plivra.trash` | Soft-deleted content recovery |
-| `plivra.versions` | Content version history |
-| `plivra.auth` | Authentication flows |
-| `plivra.health` | API health check |
+| `plivra.contentTypes`  | Manage content type schemas                      |
+| `plivra.media`         | Upload and manage media files                    |
+| `plivra.seo`           | Per-entry SEO metadata                           |
+| `plivra.forms`         | Form definitions and submissions                 |
+| `plivra.menus`         | Navigation menu management                       |
+| `plivra.locales`       | Internationalisation and locale config           |
+| `plivra.users`         | User management                                  |
+| `plivra.roles`         | Role and permission management                   |
+| `plivra.webhooks`      | Webhook registration and management              |
+| `plivra.plugins`       | Plugin registry                                  |
+| `plivra.tokens`        | API token management                             |
+| `plivra.agentTokens`   | MCP / AI agent token management                  |
+| `plivra.audit`         | Audit log queries                                |
+| `plivra.dashboard`     | Dashboard stats and activity                     |
+| `plivra.settings`      | Global CMS settings                              |
+| `plivra.trash`         | Soft-deleted content recovery                    |
+| `plivra.versions`      | Content version history                          |
+| `plivra.auth`          | Authentication flows                             |
+| `plivra.health`        | API health check                                 |
 
 ---
 
@@ -187,8 +187,7 @@ const plivra = new PlivraClient({
   baseUrl: process.env.PLIVRA_API_URL!,
   apiKey: process.env.PLIVRA_API_KEY!,
   // Next.js extended fetch with ISR revalidation
-  fetch: (url, init) =>
-    fetch(url, { ...init, next: { revalidate: 60 } }),
+  fetch: (url, init) => fetch(url, { ...init, next: { revalidate: 60 } }),
 });
 ```
 
