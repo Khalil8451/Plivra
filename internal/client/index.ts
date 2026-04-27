@@ -34,6 +34,8 @@ export type {
 export { MenusResource } from './menus-resource';
 export type { PluginRecord } from './plugin-types';
 export { PluginsResource } from './plugins-resource';
+export { TrashResource } from './trash-resource';
+export type { TrashListParams, TrashListResponse, TrashModel, TrashedItem } from './trash-types';
 export type {
   AddFieldBody,
   AgentTokenCreated,

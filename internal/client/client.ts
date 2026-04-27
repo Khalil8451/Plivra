@@ -8,6 +8,7 @@ import { PluginsResource } from './plugins-resource';
 import { RolesResource } from './roles-resource';
 import { SeoResource } from './seo-resource';
 import { TokensResource } from './tokens-resource';
+import { TrashResource } from './trash-resource';
 import type {
   ApiListResponse,
   ApiResponse,
@@ -156,6 +157,10 @@ export class PlivraClient {
 
   get locales(): LocalesResource {
     return new LocalesResource(this);
+  }
+
+  get trash(): TrashResource {
+    return new TrashResource(this);
   }
 }
 
