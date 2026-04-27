@@ -7,6 +7,22 @@ export type {
   AuditLogMeta,
 } from './audit-types';
 export { PlivraClient } from './client';
+export { DashboardResource } from './dashboard-resource';
+export type {
+  DashboardActivityEntry,
+  DashboardActivityUser,
+  DashboardContentByStatus,
+  DashboardContentByType,
+  DashboardContentStats,
+  DashboardFormStats,
+  DashboardMediaByMimeGroup,
+  DashboardMediaStats,
+  DashboardQueueHealth,
+  DashboardSeoScoreDistribution,
+  DashboardSeoStats,
+  DashboardStats,
+  DashboardUserStats,
+} from './dashboard-types';
 export type {
   CreateFormBody,
   FormDetail,

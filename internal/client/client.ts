@@ -1,6 +1,7 @@
 import { AgentTokensResource } from './agent-tokens-resource';
 import { AuditResource } from './audit-resource';
 import { AuthResource, ContentTypesResource, HealthResource } from './content-types-resource';
+import { DashboardResource } from './dashboard-resource';
 import { FormsResource } from './forms-resource';
 import { LocalesResource } from './locales-resource';
 import { MediaResource } from './media-resource';
@@ -181,6 +182,10 @@ export class PlivraClient {
 
   get audit(): AuditResource {
     return new AuditResource(this);
+  }
+
+  get dashboard(): DashboardResource {
+    return new DashboardResource(this);
   }
 }
 
