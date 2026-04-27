@@ -6,8 +6,8 @@
  */
 import { PlivraClient } from '@internal/client';
 
-const apiUrl = process.env.PLIVRA_API_URL;
-const adminToken = process.env.PLIVRA_ADMIN_TOKEN;
+const apiUrl = process.env.PLIVRA_API_URL ?? '';
+const adminToken = process.env.PLIVRA_ADMIN_TOKEN ?? '';
 
 if (!apiUrl) {
   console.error('Missing PLIVRA_API_URL environment variable');
