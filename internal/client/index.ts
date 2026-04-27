@@ -1,5 +1,19 @@
 export { PlivraClient } from './client';
 export type {
+  CreateFormBody,
+  FormDetail,
+  FormFieldInput,
+  FormFieldSummary,
+  FormFieldType as FormFieldTypeSdk,
+  FormSubmissionSummary,
+  FormSummary,
+  ListSubmissionsParams,
+  PaginatedSubmissions,
+  SubmitFormBody,
+  UpdateFormBody,
+} from './form-types';
+export { FormsResource } from './forms-resource';
+export type {
   CreateLocaleBody,
   LocaleSummary,
   TextDirection,

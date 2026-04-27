@@ -1,5 +1,6 @@
 import { AgentTokensResource } from './agent-tokens-resource';
 import { AuthResource, ContentTypesResource, HealthResource } from './content-types-resource';
+import { FormsResource } from './forms-resource';
 import { LocalesResource } from './locales-resource';
 import { MediaResource } from './media-resource';
 import { PluginsResource } from './plugins-resource';
@@ -142,6 +143,10 @@ export class PlivraClient {
 
   get seo(): SeoResource {
     return new SeoResource(this);
+  }
+
+  get forms(): FormsResource {
+    return new FormsResource(this);
   }
 
   get locales(): LocalesResource {
