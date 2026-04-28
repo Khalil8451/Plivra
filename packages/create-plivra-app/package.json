@@ -1,6 +1,6 @@
 {
   "name": "create-plivra-app",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Create a new Plivra CMS project",
   "license": "MIT",
   "type": "module",
