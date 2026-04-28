@@ -1,5 +1,5 @@
 // docker-compose.yml Handlebars template for generated projects.
-// Generated projects use the pre-built Docker Hub images (plivrahq/api, plivrahq/admin).
+// Generated projects use the pre-built Docker Hub images (odaybakkour/plivra-api, odaybakkour/plivra-admin).
 export const DOCKER_COMPOSE_TEMPLATE = `version: '3.9'
 
 services:
@@ -34,7 +34,7 @@ services:
       retries: 5
 
   api:
-    image: plivrahq/api:latest
+    image: odaybakkour/plivra-api:latest
     restart: unless-stopped
     env_file: .env
     ports:
@@ -48,7 +48,7 @@ services:
       - uploads:/app/uploads
 
   admin:
-    image: plivrahq/admin:latest
+    image: odaybakkour/plivra-admin:latest
     restart: unless-stopped
     environment:
       - NEXT_PUBLIC_API_URL=http://localhost:{{apiPort}}/api/v1
