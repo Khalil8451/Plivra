@@ -1,5 +1,5 @@
 {
-  "name": "@plivra/web-docs",
+  "name": "@plivra-cms/web-docs",
   "version": "0.1.0",
   "description": "Plivra CMS — Next.js Docs Starter Template",
   "private": true,

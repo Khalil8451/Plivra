@@ -1,5 +1,5 @@
 {
-  "name": "@plivra/admin",
+  "name": "@plivra-cms/admin",
   "version": "0.1.0",
   "private": true,
   "scripts": {

@@ -1,5 +1,5 @@
 {
-  "name": "@plivra/web-blog",
+  "name": "@plivra-cms/web-blog",
   "version": "0.1.0",
   "description": "Plivra CMS — Next.js Blog Starter Template",
   "private": true,
