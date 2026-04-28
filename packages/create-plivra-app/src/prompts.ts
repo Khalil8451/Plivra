@@ -115,11 +115,11 @@ async function promptStorageAndPlugins(): Promise<{
     await multiselect({
       message: 'Install plugins (space to select):',
       options: [
-        { value: 'meilisearch', label: '@plivra/plugin-meilisearch', hint: 'full-text search' },
-        { value: 'stripe', label: '@plivra/plugin-stripe', hint: 'commerce' },
-        { value: 'resend', label: '@plivra/plugin-resend', hint: 'email' },
-        { value: 'r2', label: '@plivra/plugin-r2', hint: 'Cloudflare R2 storage' },
-        { value: 'sentry', label: '@plivra/plugin-sentry', hint: 'error tracking' },
+        { value: 'meilisearch', label: '@plivra-cms/plugin-meilisearch', hint: 'full-text search' },
+        { value: 'stripe', label: '@plivra-cms/plugin-stripe', hint: 'commerce' },
+        { value: 'resend', label: '@plivra-cms/plugin-resend', hint: 'email' },
+        { value: 'r2', label: '@plivra-cms/plugin-r2', hint: 'Cloudflare R2 storage' },
+        { value: 'sentry', label: '@plivra-cms/plugin-sentry', hint: 'error tracking' },
       ],
       required: false,
     }),

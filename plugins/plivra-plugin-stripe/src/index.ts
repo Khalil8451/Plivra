@@ -1,4 +1,4 @@
-import { IPlivraPlugin, PlivraPluginContext, PluginHook } from '@plivra/plugin-sdk';
+import { IPlivraPlugin, PlivraPluginContext, PluginHook } from '@plivra-cms/plugin-sdk';
 
 interface ContentPayload {
   entryId: string;
@@ -27,13 +27,11 @@ interface PlivraEntry {
 
 export class StripePlugin implements IPlivraPlugin {
   private secretKey = '';
-  private webhookSecret = '';
   private productTypeSlug = 'product';
   private stripeApiBase = 'https://api.stripe.com/v1';
 
   async onLoad(ctx: PlivraPluginContext): Promise<void> {
     this.secretKey = process.env['STRIPE_SECRET_KEY'] ?? '';
-    this.webhookSecret = process.env['STRIPE_WEBHOOK_SECRET'] ?? '';
     this.productTypeSlug = process.env['STRIPE_PRODUCT_TYPE_SLUG'] ?? 'product';
 
     if (!this.secretKey) {

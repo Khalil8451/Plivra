@@ -1,5 +1,5 @@
 {
-  "name": "plivra-plugin-example",
+  "name": "@plivra-cms/plivra-plugin-example",
   "version": "1.0.0",
   "private": true,
   "type": "module",
@@ -8,6 +8,9 @@
     "build": "tsc"
   },
   "dependencies": {
-    "@plivra/plugin-sdk": "workspace:*"
+    "@plivra-cms/plugin-sdk": "workspace:*"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0"
   }
 }

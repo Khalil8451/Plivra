@@ -1,4 +1,4 @@
-import { IPlivraPlugin, PlivraPluginContext, PluginHook } from '@plivra/plugin-sdk';
+import { IPlivraPlugin, PlivraPluginContext, PluginHook } from '@plivra-cms/plugin-sdk';
 
 interface ContentPublishedPayload {
   entryId: string;

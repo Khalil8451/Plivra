@@ -1,5 +1,5 @@
 {
-  "name": "@plivra/plugin-sdk",
+  "name": "@plivra-cms/plugin-sdk",
   "version": "0.1.0",
   "description": "SDK for building Plivra CMS plugins",
   "license": "MIT",

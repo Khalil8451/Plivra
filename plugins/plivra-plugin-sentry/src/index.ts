@@ -1,4 +1,4 @@
-import { IPlivraPlugin, PlivraPluginContext } from '@plivra/plugin-sdk';
+import { IPlivraPlugin, PlivraPluginContext } from '@plivra-cms/plugin-sdk';
 
 /**
  * plivra-plugin-sentry

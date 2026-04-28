@@ -1,4 +1,4 @@
-import { type IPlivraPlugin, type PlivraPluginContext, PluginHook } from '@plivra/plugin-sdk';
+import { type IPlivraPlugin, type PlivraPluginContext, PluginHook } from '@plivra-cms/plugin-sdk';
 
 export class ExamplePlugin implements IPlivraPlugin {
   async onLoad(ctx: PlivraPluginContext): Promise<void> {
