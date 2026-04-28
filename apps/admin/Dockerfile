@@ -4,12 +4,12 @@ WORKDIR /app
 RUN corepack enable && corepack prepare pnpm@9 --activate
 COPY package.json pnpm-workspace.yaml pnpm-lock.yaml ./
 COPY apps/admin/package.json ./apps/admin/
-RUN pnpm install --frozen-lockfile --filter @plivra/admin...
+RUN pnpm install --frozen-lockfile --filter @plivra-cms/admin...
 
 # ── Stage 2: build ─────────────────────────────────────────────────────────────
 FROM deps AS builder
 COPY . .
-RUN pnpm --filter @plivra/admin run build && \
+RUN pnpm --filter @plivra-cms/admin run build && \
     mkdir -p /app/apps/admin/public
 
 # ── Stage 3: production image ──────────────────────────────────────────────────
