@@ -1,116 +1,209 @@
-import { IPlivraPlugin, PlivraPluginContext, PluginHook } from '@plivra-cms/plugin-sdk';
+import { type IPlivraPlugin, type PlivraPluginContext, PluginHook } from '@plivra-cms/plugin-sdk';
+import { type Index, Meilisearch, type SearchResponse } from 'meilisearch';
 
-interface ContentPublishedPayload {
+/** Payload emitted on content.published / content.updated. */
+interface ContentLifecyclePayload {
   entryId: string;
   typeSlug: string;
-  status: string;
+  status?: string;
 }
 
-interface ContentTrashedPayload {
+/** Payload emitted on content.trashed / content.unpublished. */
+interface ContentRemovalPayload {
   entryId: string;
   typeSlug: string;
 }
 
-interface MeilisearchDocument {
+/** Locale row attached to a content entry by the Plivra content API. */
+interface EntryLocale {
+  localeCode?: string;
+  slug?: string | null;
+  data?: Record<string, unknown> | null;
+}
+
+/** Shape of a single entry as returned by the Plivra content API. */
+interface PlivraEntry {
   id: string;
-  [key: string]: unknown;
+  status?: string;
+  publishedAt?: string | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+  locales?: EntryLocale[];
 }
 
+/** A flattened document ready to be stored in a Meilisearch index. */
+interface MeiliDocument extends Record<string, unknown> {
+  id: string;
+  typeSlug: string;
+}
+
+const LOG_PREFIX = '[plivra-plugin-meilisearch]';
+
+/**
+ * Indexes published Plivra content into Meilisearch and removes it again when the
+ * content is trashed or unpublished. Uses the official `meilisearch` SDK for all
+ * search-engine traffic.
+ *
+ * Limitation: the Plivra plugin context (`PlivraPluginContext`) only delivers event
+ * payloads containing identifiers (`entryId`, `typeSlug`, `status`) and exposes
+ * no content-data accessor. The full entry body is therefore fetched over HTTP
+ * from the Plivra content API (`PLIVRA_API_URL`). If/when the SDK gains a content
+ * read API on the context, `fetchEntry` should switch to it.
+ */
 export class MeilisearchPlugin implements IPlivraPlugin {
-  private host = '';
-  private masterKey = '';
+  private client: Meilisearch | null = null;
   private indexPrefix = 'plivra_';
-  private apiBase = '';
 
   async onLoad(ctx: PlivraPluginContext): Promise<void> {
-    this.host = process.env['MEILISEARCH_HOST'] ?? '';
-    this.masterKey = process.env['MEILISEARCH_MASTER_KEY'] ?? '';
+    const host = process.env['MEILISEARCH_HOST'] ?? '';
+    const apiKey = process.env['MEILISEARCH_MASTER_KEY'] ?? '';
     this.indexPrefix = process.env['MEILISEARCH_INDEX_PREFIX'] ?? 'plivra_';
 
-    if (!this.host || !this.masterKey) {
-      console.warn(
-        '[plivra-plugin-meilisearch] MEILISEARCH_HOST or MEILISEARCH_MASTER_KEY not set — plugin disabled',
-      );
+    if (!host || !apiKey) {
+      this.warn('MEILISEARCH_HOST or MEILISEARCH_MASTER_KEY not set — plugin disabled');
       return;
     }
 
-    this.apiBase = this.host.replace(/\/$/, '');
+    this.client = new Meilisearch({ host, apiKey });
 
-    ctx.on(PluginHook.CONTENT_PUBLISHED, async (payload) => {
-      const p = payload as ContentPublishedPayload;
+    ctx.on(PluginHook.CONTENT_PUBLISHED, (payload) => this.onUpsert(payload));
+    ctx.on(PluginHook.CONTENT_UPDATED, (payload) => this.onUpdate(payload));
+    ctx.on(PluginHook.CONTENT_TRASHED, (payload) => this.onRemove(payload));
+    ctx.on(PluginHook.CONTENT_UNPUBLISHED, (payload) => this.onRemove(payload));
+
+    await ctx.setConfig({
+      provider: 'meilisearch',
+      host,
+      indexPrefix: this.indexPrefix,
+      configuredAt: new Date().toISOString(),
+    });
+
+    this.log(`Connected to ${host} (index prefix "${this.indexPrefix}")`);
+  }
+
+  /**
+   * Full-text search over a content type's index. Exposed as a public method so
+   * other in-process code (e.g. a future search controller) can reuse it.
+   */
+  async search<T extends Record<string, unknown> = MeiliDocument>(
+    typeSlug: string,
+    query: string,
+    limit = 20,
+  ): Promise<SearchResponse<T>> {
+    if (!this.client) {
+      throw new Error(`${LOG_PREFIX} search called before plugin was configured`);
+    }
+    return this.client.index<T>(this.indexName(typeSlug)).search(query, { limit });
+  }
+
+  private async onUpsert(payload: unknown): Promise<void> {
+    const p = payload as ContentLifecyclePayload;
+    await this.indexEntry(p.entryId, p.typeSlug);
+  }
+
+  private async onUpdate(payload: unknown): Promise<void> {
+    const p = payload as ContentLifecyclePayload;
+    // Only mirror updates that keep the entry published; drafts are removed.
+    if (p.status === 'PUBLISHED') {
       await this.indexEntry(p.entryId, p.typeSlug);
-    });
+    } else {
+      await this.removeEntry(p.entryId, p.typeSlug);
+    }
+  }
 
-    ctx.on(PluginHook.CONTENT_UPDATED, async (payload) => {
-      const p = payload as ContentPublishedPayload;
-      // Only re-index if already published
-      if (p.status === 'PUBLISHED') {
-        await this.indexEntry(p.entryId, p.typeSlug);
-      }
-    });
-
-    ctx.on(PluginHook.CONTENT_TRASHED, async (payload) => {
-      const p = payload as ContentTrashedPayload;
-      await this.deleteEntry(p.entryId, p.typeSlug);
-    });
-
-    console.log(`[plivra-plugin-meilisearch] Connected to ${this.host}`);
+  private async onRemove(payload: unknown): Promise<void> {
+    const p = payload as ContentRemovalPayload;
+    await this.removeEntry(p.entryId, p.typeSlug);
   }
 
   private indexName(typeSlug: string): string {
     return `${this.indexPrefix}${typeSlug}`;
   }
 
-  /**
-   * Fetches the content entry from the Plivra API and upserts it into Meilisearch.
-   * In production the Plivra API URL is available via PLIVRA_API_URL env var.
-   */
+  private async index(typeSlug: string): Promise<Index<MeiliDocument>> {
+    const client = this.requireClient();
+    const uid = this.indexName(typeSlug);
+    // Ensure the index exists with `id` as its primary key (idempotent).
+    await client.createIndex(uid, { primaryKey: 'id' }).catch(() => undefined);
+    return client.index<MeiliDocument>(uid);
+  }
+
   private async indexEntry(entryId: string, typeSlug: string): Promise<void> {
+    if (!this.client) return;
     try {
-      const plivraApiBase = (process.env['PLIVRA_API_URL'] ?? 'http://localhost:3001').replace(
-        /\/$/,
-        '',
-      );
-      const res = await fetch(`${plivraApiBase}/api/v1/content/${typeSlug}/${entryId}`, {
-        headers: { 'x-plivra-internal': 'plugin' },
-      });
-      if (!res.ok) {
-        console.warn(`[plivra-plugin-meilisearch] Could not fetch entry ${entryId} (${res.status})`);
+      const entry = await this.fetchEntry(entryId, typeSlug);
+      if (!entry) {
+        this.warn(`Could not fetch entry ${entryId} for indexing`);
         return;
       }
-      const json = (await res.json()) as { data: MeilisearchDocument };
-      const doc = { ...json.data, id: entryId };
-      await this.meiliRequest('POST', `/indexes/${this.indexName(typeSlug)}/documents`, [doc]);
+      const index = await this.index(typeSlug);
+      await index.addDocuments([this.toDocument(entry, entryId, typeSlug)]);
     } catch (err) {
-      console.error(`[plivra-plugin-meilisearch] indexEntry error: ${String(err)}`);
+      this.error(`indexEntry(${entryId}) failed: ${stringifyError(err)}`);
     }
   }
 
-  private async deleteEntry(entryId: string, typeSlug: string): Promise<void> {
+  private async removeEntry(entryId: string, typeSlug: string): Promise<void> {
+    if (!this.client) return;
     try {
-      await this.meiliRequest(
-        'DELETE',
-        `/indexes/${this.indexName(typeSlug)}/documents/${entryId}`,
-      );
+      const index = await this.index(typeSlug);
+      await index.deleteDocument(entryId);
     } catch (err) {
-      console.error(`[plivra-plugin-meilisearch] deleteEntry error: ${String(err)}`);
+      this.error(`removeEntry(${entryId}) failed: ${stringifyError(err)}`);
     }
   }
 
-  private async meiliRequest(method: string, path: string, body?: unknown): Promise<void> {
-    const res = await fetch(`${this.apiBase}${path}`, {
-      method,
-      headers: {
-        'Content-Type': 'application/json',
-        Authorization: `Bearer ${this.masterKey}`,
-      },
-      ...(body !== undefined ? { body: JSON.stringify(body) } : {}),
-    });
-    if (!res.ok) {
-      const text = await res.text();
-      throw new Error(`Meilisearch ${method} ${path} → ${res.status}: ${text}`);
-    }
+  /** Flattens the localized entry into a single searchable document. */
+  private toDocument(entry: PlivraEntry, entryId: string, typeSlug: string): MeiliDocument {
+    const primary = entry.locales?.[0];
+    const fields = (primary?.data ?? {}) as Record<string, unknown>;
+    return {
+      ...fields,
+      id: entryId,
+      typeSlug,
+      ...(primary?.localeCode !== undefined ? { locale: primary.localeCode } : {}),
+      ...(primary?.slug != null ? { slug: primary.slug } : {}),
+      ...(entry.status !== undefined ? { status: entry.status } : {}),
+      ...(entry.publishedAt != null ? { publishedAt: entry.publishedAt } : {}),
+      ...(entry.updatedAt != null ? { updatedAt: entry.updatedAt } : {}),
+    };
   }
+
+  /**
+   * Retrieves a content entry from the Plivra content API. See the class-level
+   * note for why HTTP is used here rather than a context method.
+   */
+  private async fetchEntry(entryId: string, typeSlug: string): Promise<PlivraEntry | null> {
+    const base = (process.env['PLIVRA_API_URL'] ?? 'http://localhost:3001').replace(/\/$/, '');
+    const url = `${base}/api/v1/content-types/${encodeURIComponent(typeSlug)}/entries/${encodeURIComponent(entryId)}`;
+    const res = await fetch(url);
+    if (!res.ok) return null;
+    const json = (await res.json()) as { data?: PlivraEntry };
+    return json.data ?? null;
+  }
+
+  private requireClient(): Meilisearch {
+    if (!this.client) {
+      throw new Error(`${LOG_PREFIX} client used before configuration`);
+    }
+    return this.client;
+  }
+
+  private log(message: string): void {
+    process.stderr.write(`${LOG_PREFIX} ${message}\n`);
+  }
+
+  private warn(message: string): void {
+    process.stderr.write(`${LOG_PREFIX} WARN ${message}\n`);
+  }
+
+  private error(message: string): void {
+    process.stderr.write(`${LOG_PREFIX} ERROR ${message}\n`);
+  }
+}
+
+function stringifyError(err: unknown): string {
+  return err instanceof Error ? err.message : String(err);
 }
 
 export default MeilisearchPlugin;
