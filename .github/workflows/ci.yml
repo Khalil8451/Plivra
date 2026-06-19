@@ -14,7 +14,38 @@ jobs:
   ci:
     name: Lint · Typecheck · Test
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 20
+
+    # Service containers for the API e2e suite.
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: plivra
+          POSTGRES_PASSWORD: plivra
+          POSTGRES_DB: plivra_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U plivra -d plivra_test"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+      redis:
+        image: redis:7
+        ports:
+          - 6379:6379
+        options: >-
+          --health-cmd "redis-cli ping"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+
+    env:
+      DATABASE_URL: postgresql://plivra:plivra@localhost:5432/plivra_test?schema=public
+      REDIS_HOST: localhost
+      REDIS_PORT: '6379'
+      JWT_SECRET: ci-test-jwt-secret-at-least-32-characters-long
 
     steps:
       - name: Checkout
@@ -49,3 +80,9 @@ jobs:
 
       - name: Test
         run: pnpm test
+
+      - name: Apply database migrations (e2e)
+        run: pnpm --filter @plivra-cms/api exec prisma migrate deploy
+
+      - name: API e2e tests
+        run: pnpm --filter @plivra-cms/api run test:e2e
