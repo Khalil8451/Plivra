@@ -16,7 +16,8 @@
     "db:seed": "dotenv -- pnpm --filter @plivra-cms/api run prisma:seed",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "prepare": "husky"
+    "prepare": "husky",
+    "audit:contrast": "node scripts/audit-contrast.mjs"
   },
   "devDependencies": {
     "@commitlint/cli": "^19.0.0",
