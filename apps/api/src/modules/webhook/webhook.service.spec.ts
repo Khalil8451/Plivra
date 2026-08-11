@@ -1,10 +1,16 @@
-import { NotFoundException } from '@nestjs/common';
+import { BadRequestException, NotFoundException } from '@nestjs/common';
 import type { ConfigService } from '@nestjs/config';
+import { lookup } from 'dns/promises';
 import { decryptSecret } from '../../common/utils/secret-crypto.util';
 import type { QueueAdapter } from '../queue/queue.adapter';
 import { QUEUE_NAMES } from '../queue/queue.constants';
 import type { EndpointRow, EndpointWithSecret, WebhookRepository } from './webhook.repository';
 import { WebhookService } from './webhook.service';
+
+// The service resolves webhook hosts before storing them; keep the unit tests off the network.
+jest.mock('dns/promises', () => ({ lookup: jest.fn() }));
+
+const mockedLookup = lookup as unknown as jest.Mock;
 
 type Mocked<T> = { [K in keyof T]: jest.Mock };
 
@@ -30,6 +36,9 @@ describe('WebhookService', () => {
   let service: WebhookService;
 
   beforeEach(() => {
+    delete process.env.WEBHOOK_ALLOWED_HOSTS;
+    mockedLookup.mockReset();
+    mockedLookup.mockResolvedValue([{ address: '93.184.216.34', family: 4 }]);
     repo = {
       create: jest.fn(),
       findAll: jest.fn(),
@@ -93,6 +102,40 @@ describe('WebhookService', () => {
       expect(result.secret).toMatch(/^[0-9a-f]{64}$/); // 32 random bytes hex
       expect(decryptSecret(storedHash, APP_SECRET)).toBe(result.secret);
     });
+
+    it.each([
+      'http://127.0.0.1/x',
+      'http://169.254.169.254/latest/meta-data/',
+      'http://[fd00::1]/x',
+      'ftp://example.com/x',
+    ])('refuses to store the internal target %s', async (url) => {
+      await expect(
+        service.create({ name: 'Bad', url, events: ['content.published'] }),
+      ).rejects.toThrow(BadRequestException);
+      expect(repo.create).not.toHaveBeenCalled();
+    });
+
+    it('refuses a public hostname that resolves into private space', async () => {
+      mockedLookup.mockResolvedValue([{ address: '10.1.2.3', family: 4 }]);
+      await expect(
+        service.create({
+          name: 'Rebind',
+          url: 'https://rebind.example/hook',
+          events: ['content.published'],
+        }),
+      ).rejects.toThrow(BadRequestException);
+      expect(repo.create).not.toHaveBeenCalled();
+    });
+
+    it('stores an internal target when the allow-list opts into it', async () => {
+      process.env.WEBHOOK_ALLOWED_HOSTS = '127.0.0.1';
+      repo.create.mockResolvedValue(buildEndpoint({ url: 'http://127.0.0.1/x' }));
+      await expect(
+        service.create({ name: 'Local', url: 'http://127.0.0.1/x', events: ['content.published'] }),
+      ).resolves.toMatchObject({ url: 'http://127.0.0.1/x' });
+      expect(repo.create).toHaveBeenCalled();
+      expect(mockedLookup).not.toHaveBeenCalled();
+    });
   });
 
   describe('findOne', () => {
@@ -129,6 +172,14 @@ describe('WebhookService', () => {
       await service.update('wh1', { isActive: false });
       expect(updateData).not.toHaveProperty('secretHash');
       expect(updateData.isActive).toBe(false);
+    });
+
+    it('refuses to repoint an existing endpoint at an internal host', async () => {
+      repo.findById.mockResolvedValue(buildEndpoint() as EndpointRow);
+      await expect(service.update('wh1', { url: 'http://10.0.0.5/x' })).rejects.toThrow(
+        BadRequestException,
+      );
+      expect(repo.update).not.toHaveBeenCalled();
     });
   });
 

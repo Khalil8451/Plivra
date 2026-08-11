@@ -2,12 +2,14 @@ import { Injectable } from '@nestjs/common';
 import type { Prisma } from '@prisma/client';
 import { PrismaService } from '../../prisma/prisma.service';
 
+// The public payload carries resolved media URLs, never internal MediaFile ids —
+// anonymous callers cannot resolve ids via /media/:id.
 const SEO_SELECT = {
   metaTitle: true,
   metaDescription: true,
   ogTitle: true,
   ogDescription: true,
-  ogImageId: true,
+  ogImage: { select: { url: true } },
   noIndex: true,
   noFollow: true,
   canonicalUrl: true,
@@ -75,5 +77,15 @@ export class DeliveryRepository {
       },
     });
     return entry;
+  }
+
+  /** Returns id -> url for the media files that exist and are not trashed. */
+  async findMediaUrls(ids: string[]): Promise<Map<string, string>> {
+    if (ids.length === 0) return new Map();
+    const rows = await this.prisma.mediaFile.findMany({
+      where: { id: { in: ids }, trashedAt: null },
+      select: { id: true, url: true },
+    });
+    return new Map(rows.map((r) => [r.id, r.url]));
   }
 }

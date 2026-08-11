@@ -20,6 +20,10 @@ import type { PluginRecord } from '@internal/client';
 import { CheckCircle, Puzzle, XCircle } from 'lucide-react';
 import { useCallback, useEffect, useState, type JSX } from 'react';
 
+/**
+ * Mirrors the `env` array in each plugin's plivra-plugin.json. Kept in sync by
+ * hand — the plugin API does not surface the manifest's env list yet.
+ */
 interface PluginConfig {
   provider?: string;
   configuredAt?: string;

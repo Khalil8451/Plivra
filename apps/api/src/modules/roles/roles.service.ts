@@ -5,6 +5,7 @@ import {
   UnprocessableEntityException,
 } from '@nestjs/common';
 import type { Permission } from '@prisma/client';
+import { PermissionResolverService } from '../../common/authorization/permission-resolver.service';
 import { SYSTEM_ROLES } from '../../common/constants/roles.constants';
 import type { AuthUser, PaginatedResult } from '../../common/types/auth.types';
 import type {
@@ -20,7 +21,10 @@ import { RolesRepository, type RoleWithCounts, type RoleWithPermissions } from '
 
 @Injectable()
 export class RolesService {
-  constructor(private readonly repo: RolesRepository) {}
+  constructor(
+    private readonly repo: RolesRepository,
+    private readonly permissions: PermissionResolverService,
+  ) {}
 
   private toSummary(row: RoleWithCounts): RoleSummaryResponse {
     return {
@@ -165,6 +169,10 @@ export class RolesService {
       await this.repo.addPermission(id, perm.resource, perm.action, perm.scope ?? '*');
     }
 
+    // The guard caches resolved permissions per role-name set; without this a
+    // grant would not take effect for up to the cache TTL.
+    this.permissions.invalidateRoles([role.name]);
+
     const updated = await this.repo.findById(id);
     if (!updated) throw new NotFoundException(`Role ${id} not found`);
     return { data: this.toDetail(updated) };
@@ -177,5 +185,7 @@ export class RolesService {
     if (!removed) {
       throw new NotFoundException(`Permission ${permissionId} not assigned to role ${id}`);
     }
+    // A revoke must take effect immediately, not after the cache TTL.
+    this.permissions.invalidateRoles([role.name]);
   }
 }

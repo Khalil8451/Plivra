@@ -4,6 +4,7 @@ import {
   UnprocessableEntityException,
 } from '@nestjs/common';
 import type { Permission } from '@prisma/client';
+import type { PermissionResolverService } from '../../common/authorization/permission-resolver.service';
 import type { AuthUser } from '../../common/types/auth.types';
 import type { RolesRepository, RoleWithCounts, RoleWithPermissions } from './roles.repository';
 import { RolesService } from './roles.service';
@@ -41,6 +42,7 @@ const superActor: AuthUser = { id: 's', email: 's@plivra.local', roles: ['super_
 
 describe('RolesService', () => {
   let repo: Mocked<RolesRepository>;
+  let permissions: { invalidate: jest.Mock; invalidateRoles: jest.Mock };
   let service: RolesService;
 
   beforeEach(() => {
@@ -56,7 +58,11 @@ describe('RolesService', () => {
       addPermission: jest.fn(),
       removePermission: jest.fn(),
     } as unknown as Mocked<RolesRepository>;
-    service = new RolesService(repo as unknown as RolesRepository);
+    permissions = { invalidate: jest.fn(), invalidateRoles: jest.fn() };
+    service = new RolesService(
+      repo as unknown as RolesRepository,
+      permissions as unknown as PermissionResolverService,
+    );
   });
 
   describe('create', () => {
@@ -169,6 +175,39 @@ describe('RolesService', () => {
         adminActor,
       );
       expect(repo.addPermission).toHaveBeenCalledWith('role1', 'content', 'update', 'own');
+    });
+
+    it('invalidates the resolver cache so the grant takes effect immediately', async () => {
+      const role = buildRoleWithPermissions();
+      repo.findById.mockResolvedValueOnce(role).mockResolvedValueOnce(role);
+      repo.findPermissionsForRoleNames.mockResolvedValue([
+        buildPermission({ resource: 'content', action: 'update', scope: '*' }),
+      ]);
+
+      await service.assignPermissions(
+        'role1',
+        { permissions: [{ resource: 'content', action: 'update', scope: 'own' }] },
+        adminActor,
+      );
+
+      expect(permissions.invalidateRoles).toHaveBeenCalledWith([role.name]);
+    });
+
+    it('does not invalidate the cache when the grant is refused', async () => {
+      repo.findById.mockResolvedValue(buildRoleWithPermissions());
+      repo.findPermissionsForRoleNames.mockResolvedValue([
+        buildPermission({ resource: 'content', action: 'read', scope: '*' }),
+      ]);
+
+      await expect(
+        service.assignPermissions(
+          'role1',
+          { permissions: [{ resource: 'users', action: 'delete' }] },
+          adminActor,
+        ),
+      ).rejects.toThrow(ForbiddenException);
+
+      expect(permissions.invalidateRoles).not.toHaveBeenCalled();
     });
 
     it('lets a SUPER_ADMIN grant anything without holding it', async () => {
