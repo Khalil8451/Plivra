@@ -12,5 +12,11 @@
       "icon": "CreditCard"
     }
   ],
-  "env": ["STRIPE_SECRET_KEY", "STRIPE_WEBHOOK_SECRET", "STRIPE_PRODUCT_TYPE_SLUG", "PLIVRA_API_URL"]
+  "env": [
+    "STRIPE_SECRET_KEY",
+    "STRIPE_WEBHOOK_SECRET",
+    "STRIPE_PRODUCT_TYPE_SLUG",
+    "PLIVRA_API_URL",
+    "PLIVRA_API_TOKEN"
+  ]
 }

@@ -31,8 +31,17 @@ const PLUGIN_ENV_VARS: Record<string, string[]> = {
     'MEILISEARCH_HOST',
     'MEILISEARCH_MASTER_KEY',
     'MEILISEARCH_INDEX_PREFIX',
+    'MEILISEARCH_AGGREGATE_INDEX',
+    'PLIVRA_API_URL',
+    'PLIVRA_API_TOKEN',
   ],
-  'plivra-plugin-stripe': ['STRIPE_SECRET_KEY', 'STRIPE_WEBHOOK_SECRET', 'STRIPE_PRODUCT_TYPE_SLUG'],
+  'plivra-plugin-stripe': [
+    'STRIPE_SECRET_KEY',
+    'STRIPE_WEBHOOK_SECRET',
+    'STRIPE_PRODUCT_TYPE_SLUG',
+    'PLIVRA_API_URL',
+    'PLIVRA_API_TOKEN',
+  ],
   'plivra-plugin-resend': ['RESEND_API_KEY', 'RESEND_FROM_EMAIL', 'RESEND_FROM_NAME'],
   'plivra-plugin-r2': [
     'R2_ACCOUNT_ID',
