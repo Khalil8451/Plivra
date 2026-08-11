@@ -31,12 +31,18 @@ services:
         generateValue: true
       - key: CORS_ORIGINS
         value: '*'
+      # Every password-reset and invitation link is built from this. Left unset
+      # it defaults to localhost, and those emails become unusable.
+      - key: ADMIN_URL
+        value: https://plivra-admin.onrender.com/admin
       - key: STORAGE_PROVIDER
         value: local
       - key: STORAGE_LOCAL_DIR
         value: /tmp/plivra-uploads
+      # Nothing serves /uploads; the API serves local media from
+      # /api/v1/media/files. Leaving this unset uses that route.
       - key: STORAGE_LOCAL_URL
-        value: https://plivra-api.onrender.com/uploads
+        value: https://plivra-api.onrender.com/api/v1/media/files
 
   # ── Admin ─────────────────────────────────────────────────────────────────
   - type: web

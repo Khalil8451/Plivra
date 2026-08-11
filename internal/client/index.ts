@@ -37,6 +37,7 @@ export type {
   UpdateFormBody,
 } from './form-types';
 export { FormsResource } from './forms-resource';
+export type { PlivraApiError } from './http-client';
 export type {
   CreateLocaleBody,
   LocaleSummary,
