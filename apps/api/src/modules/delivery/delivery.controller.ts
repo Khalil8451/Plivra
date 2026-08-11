@@ -1,10 +1,13 @@
-import { Controller, Get, Header, Param, Query } from '@nestjs/common';
+import { Controller, Get, Header, Param, Query, UseInterceptors } from '@nestjs/common';
 import { ApiOperation, ApiTags } from '@nestjs/swagger';
 import { Public } from '../../common/decorators/public.decorator';
 import { SortOrder } from '../../common/dto/pagination.dto';
 import type { PaginatedResult } from '../../common/types/auth.types';
 import type { MenuDetail } from '../menus/menu.repository';
-import { DeliveryService, type DeliveryEntry } from './delivery.service';
+import { CacheOnSuccessInterceptor } from './cache-on-success.interceptor';
+import { DeliveryService, type DeliveryEntry, type DeliveryTypeSchema } from './delivery.service';
+
+const SCHEMA_CACHE_CONTROL = 'public, max-age=60';
 
 @ApiTags('delivery')
 @Public()
@@ -25,6 +28,20 @@ export class DeliveryController {
     return this.service.getPublicSettings();
   }
 
+  @Get('schema')
+  @UseInterceptors(new CacheOnSuccessInterceptor(SCHEMA_CACHE_CONTROL))
+  @ApiOperation({ summary: 'Public field schema for every content type' })
+  listSchemas(): Promise<{ data: DeliveryTypeSchema[] }> {
+    return this.service.listSchemas();
+  }
+
+  @Get('schema/:type')
+  @UseInterceptors(new CacheOnSuccessInterceptor(SCHEMA_CACHE_CONTROL))
+  @ApiOperation({ summary: 'Public field schema for a single content type' })
+  getSchema(@Param('type') type: string): Promise<{ data: DeliveryTypeSchema }> {
+    return this.service.getSchema(type);
+  }
+
   @Get('menus/:slug')
   @ApiOperation({ summary: 'Public menu tree by slug' })
   getMenu(@Param('slug') slug: string): Promise<{ data: MenuDetail }> {
@@ -38,10 +55,10 @@ export class DeliveryController {
     @Query('locale') locale: string | undefined,
     @Query('limit') limit?: string,
     @Query('cursor') cursor?: string,
-    @Query('order') order?: SortOrder,
+    @Query('order') order?: string,
   ): Promise<PaginatedResult<DeliveryEntry>> {
     const take = this.parseLimit(limit);
-    return this.service.listContent(type, locale, take, order ?? SortOrder.DESC, cursor);
+    return this.service.listContent(type, locale, take, this.parseOrder(order), cursor);
   }
 
   @Get('content/:type/:slug')
@@ -52,6 +69,12 @@ export class DeliveryController {
     @Query('locale') locale: string | undefined,
   ): Promise<{ data: DeliveryEntry }> {
     return this.service.getContentBySlug(type, slug, locale);
+  }
+
+  // The global ValidationPipe does not touch primitive @Query params, so an
+  // unknown value would reach Prisma's orderBy and surface as a 500.
+  private parseOrder(raw?: string): SortOrder {
+    return raw === SortOrder.ASC ? SortOrder.ASC : SortOrder.DESC;
   }
 
   private parseLimit(raw?: string): number {
