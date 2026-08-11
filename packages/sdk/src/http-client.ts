@@ -8,6 +8,18 @@ export interface RequestOptions {
 }
 
 /**
+ * A failed API call. `code` is the API's machine-readable reason (e.g.
+ * `SEO_VALIDATION_WARNINGS`) and is what callers should branch on — the
+ * `message` is prose and may be localised or reworded. `details` carries the
+ * specifics behind the failure when the API supplied any.
+ */
+export type PlivraApiError = Error & {
+  code?: string;
+  status?: number;
+  details?: unknown;
+};
+
+/**
  * The HTTP transport behind PlivraClient: auth headers, URL building, and the
  * JSON / text / blob response handling. PlivraClient extends this and adds the
  * resource surface on top.
@@ -64,11 +76,15 @@ export class PlivraHttpClient {
     return { headers, body };
   }
 
-  private buildError(json: unknown, status: number): Error & { code?: string; status?: number } {
-    const err = (json as { error?: { message?: string; code?: string } }).error;
+  private buildError(json: unknown, status: number): PlivraApiError {
+    const err = (json as { error?: { message?: string; code?: string; details?: unknown } }).error;
     const message = err?.message ?? `HTTP ${status}`;
-    const error = new Error(message) as Error & { code?: string; status?: number };
+    const error = new Error(message) as PlivraApiError;
     if (err?.code !== undefined) error.code = err.code;
+    // Machine-readable specifics the API attached to the failure — e.g. the list
+    // of SEO issues that blocked a publish, or the field errors from validation.
+    // Without these a caller can report that something failed but not what.
+    if (err?.details !== undefined) error.details = err.details;
     error.status = status;
     return error;
   }
