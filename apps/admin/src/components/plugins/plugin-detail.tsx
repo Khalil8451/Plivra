@@ -19,10 +19,6 @@ import type { PluginRecord } from '@internal/client';
 import { CheckCircle, Puzzle, XCircle } from 'lucide-react';
 import { useCallback, useEffect, useState, type JSX } from 'react';
 
-/**
- * Mirrors the `env` array in each plugin's plivra-plugin.json. Kept in sync by
- * hand — the plugin API does not surface the manifest's env list yet.
- */
 interface PluginConfig {
   provider?: string;
   configuredAt?: string;
@@ -121,7 +117,7 @@ function ConfigStatus({ config, isActive }: ConfigStatusProps): JSX.Element {
       <Alert variant="warning">
         <AlertDescription>
           This plugin is enabled but has not persisted any configuration yet. Ensure the required
-          environment variables are set and restart the API.
+          environment variables are set, then disable and re-enable it.
         </AlertDescription>
       </Alert>
     );
@@ -239,7 +235,7 @@ export function PluginDetailClient({ pluginId }: PluginDetailClientProps): JSX.E
     );
   }
 
-  const envVars: string[] = [];
+  const envVars = plugin.env;
   const icon = <Puzzle className="size-5" />;
 
   return (

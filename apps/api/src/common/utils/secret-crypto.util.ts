@@ -11,6 +11,10 @@ const PREFIX = 'enc:v1:';
 const ALGO = 'aes-256-gcm';
 const IV_BYTES = 12;
 
+export function isEncryptedSecret(value: string): boolean {
+  return value.startsWith(PREFIX);
+}
+
 function deriveKey(appSecret: string): Buffer {
   // The v1 domain separator is part of the persisted format. Keep its bytes stable.
   const domain = Buffer.from('6b6173743a7365637265743a', 'hex');
