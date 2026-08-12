@@ -212,7 +212,7 @@ import type {
 
 - [GitHub Repository](https://github.com/plivra-cms/plivra)
 - [npm Package](https://www.npmjs.com/package/@plivra-cms/sdk)
-- [Documentation](https://plivracms.com/docs)
+- [Documentation](https://docs.plivra.dev)
 - [Plugin SDK (`@plivra-cms/plugin-sdk`)](https://www.npmjs.com/package/@plivra-cms/plugin-sdk)
 - [Scaffolding CLI (`create-plivra-app`)](https://www.npmjs.com/package/create-plivra-app)
 

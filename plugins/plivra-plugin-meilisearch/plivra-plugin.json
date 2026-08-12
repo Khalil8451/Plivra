@@ -8,7 +8,7 @@
   "adminPages": [
     {
       "label": "Meilisearch",
-      "path": "/plugins/meilisearch",
+      "path": "/plugins/plivra-plugin-meilisearch",
       "icon": "Search"
     }
   ],
