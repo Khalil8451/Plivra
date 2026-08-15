@@ -3,7 +3,6 @@ export const QUEUE_NAMES = {
   MEDIA: 'plivra.media',
   SEO: 'plivra.seo',
   PUBLISH: 'plivra.publish',
-  AUDIT: 'plivra.audit',
   EMAIL: 'plivra.email',
   TRASH: 'plivra.trash',
 } as const;

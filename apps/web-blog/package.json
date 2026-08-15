@@ -9,7 +9,8 @@
     "start": "next start --port 3002",
     "lint": "eslint \"src/**/*.{ts,tsx}\" --no-error-on-unmatched-pattern",
     "typecheck": "tsc --noEmit",
-    "seed": "tsx scripts/seed-content-types.ts"
+    "seed": "tsx scripts/seed-content-types.ts",
+    "test": "tsx --test test/client.test.mjs"
   },
   "dependencies": {
     "next": "^16.2.11",
