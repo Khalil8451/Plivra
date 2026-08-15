@@ -88,13 +88,23 @@ jobs:
         run: pnpm --filter @plivra-cms/api run test:e2e
 
       - name: Docker image smoke test
+        env:
+          # The e2e suite seeds admin@plivra.local with the publicly documented
+          # password into plivra_test, and the API refuses to boot while that login
+          # is live. Give the smoke test its own empty database so the container
+          # applies the migrations itself and starts the way a deployment does,
+          # instead of waiving the guard with SEED_DEV_ACCOUNTS.
+          SMOKE_DATABASE_URL: postgresql://plivra:plivra@127.0.0.1:5432/plivra_smoke?schema=public
         run: |
           set -euo pipefail
           trap 'docker rm -f plivra-api-smoke plivra-admin-smoke >/dev/null 2>&1 || true' EXIT
+          docker run --rm --network host postgres:16 \
+            psql postgresql://plivra:plivra@127.0.0.1:5432/plivra_test \
+            -c 'CREATE DATABASE plivra_smoke'
           docker build -f apps/api/Dockerfile -t plivra-api-smoke .
           docker run -d --name plivra-api-smoke --network host \
             -e NODE_ENV=test \
-            -e DATABASE_URL="$DATABASE_URL" \
+            -e DATABASE_URL="$SMOKE_DATABASE_URL" \
             -e REDIS_HOST=127.0.0.1 \
             -e REDIS_PORT=6379 \
             -e JWT_SECRET="$JWT_SECRET" \
