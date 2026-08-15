@@ -8,6 +8,10 @@ ENV COREPACK_ENABLE_DOWNLOAD_PROMPT=0
 RUN corepack enable
 COPY package.json pnpm-workspace.yaml pnpm-lock.yaml ./
 COPY apps/api/package.json ./apps/api/
+# The api's postinstall runs `prisma generate`, which needs the schema and the
+# prisma config to exist before `pnpm install` fires it.
+COPY apps/api/prisma.config.ts ./apps/api/
+COPY apps/api/prisma/ ./apps/api/prisma/
 RUN pnpm install --frozen-lockfile --filter @plivra-cms/api...
 
 # ── Stage 2: generate Prisma client, build the API ───────────
@@ -37,6 +41,4 @@ ENV NODE_ENV=production
 COPY --from=deployer /deploy .
 COPY --from=builder /app/apps/api/dist ./dist
 EXPOSE 3000
-# Run database migrations before starting (manual step), e.g.:
-#   docker compose run --rm api node_modules/.bin/prisma migrate deploy
-CMD ["node", "dist/main.js"]
+CMD ["sh", "-c", "node_modules/.bin/prisma migrate deploy && node dist/main.js"]
