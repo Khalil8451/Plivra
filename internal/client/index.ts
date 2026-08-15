@@ -74,9 +74,9 @@ export { TrashResource } from './trash-resource';
 export type { TrashListParams, TrashListResponse, TrashModel, TrashedItem } from './trash-types';
 export type {
   AddFieldBody,
-  AgentSessionSummary,
   AgentTokenCreated,
   AgentTokenSummary,
+  AgentToolCallSummary,
   ApiListResponse,
   ApiResponse,
   ApiTokenCreated,
