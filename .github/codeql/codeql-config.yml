@@ -1,0 +1,6 @@
+name: Plivra CodeQL configuration
+
+paths-ignore:
+  - node_modules
+  - '**/dist'
+  - '**/.next'
