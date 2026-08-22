@@ -1,12 +1,3 @@
-import type {
-  AuthProviders,
-  AuthSession,
-  LoginResult,
-  RecoveryCodes,
-  TokenPair,
-  TwoFactorSetup,
-  TwoFactorStatus,
-} from './auth-types.js';
 import type { PlivraClient } from './client.js';
 import type {
   AddFieldBody,
@@ -16,7 +7,13 @@ import type {
   ContentTypeDetail,
   ContentTypeSummary,
   CreateContentTypeBody,
+  LoginResult,
+  MfaSetup,
+  MfaSetupVerified,
+  MfaStatus,
   ReorderFieldsBody,
+  SessionSummary,
+  TokenPair,
   UpdateContentTypeBody,
   UpdateFieldBody,
 } from './types.js';
@@ -45,48 +42,51 @@ export class AuthResource {
     return `${this.client.getBaseUrl()}/api/v1/auth/oauth/${provider}`;
   }
 
-  providers(): Promise<ApiResponse<AuthProviders>> {
-    return this.client.request('/api/v1/auth/providers');
+  mfaStatus(): Promise<ApiResponse<MfaStatus>> {
+    return this.client.request('/api/v1/auth/mfa');
   }
-  verifyTwoFactor(challengeToken: string, code: string): Promise<ApiResponse<TokenPair>> {
-    return this.client.request('/api/v1/auth/two-factor/verify', {
+
+  beginMfaSetup(): Promise<ApiResponse<MfaSetup>> {
+    return this.client.request('/api/v1/auth/mfa/setup', { method: 'POST' });
+  }
+
+  verifyMfaSetup(secret: string, code: string): Promise<ApiResponse<MfaSetupVerified>> {
+    return this.client.request('/api/v1/auth/mfa/verify-setup', {
+      method: 'POST',
+      body: { secret, code },
+    });
+  }
+
+  completeMfaChallenge(challengeToken: string, code: string): Promise<ApiResponse<TokenPair>> {
+    return this.client.request('/api/v1/auth/mfa/challenge', {
       method: 'POST',
       body: { challengeToken, code },
     });
   }
-  twoFactorStatus(): Promise<ApiResponse<TwoFactorStatus>> {
-    return this.client.request('/api/v1/auth/two-factor');
-  }
-  setupTwoFactor(): Promise<ApiResponse<TwoFactorSetup>> {
-    return this.client.request('/api/v1/auth/two-factor/setup', { method: 'POST' });
-  }
-  enableTwoFactor(code: string): Promise<ApiResponse<RecoveryCodes>> {
-    return this.client.request('/api/v1/auth/two-factor/enable', {
+
+  regenerateRecoveryCodes(code: string): Promise<ApiResponse<{ recoveryCodes: string[] }>> {
+    return this.client.request('/api/v1/auth/mfa/recovery-codes', {
       method: 'POST',
       body: { code },
     });
   }
-  disableTwoFactor(code: string): Promise<ApiResponse<{ enabled: false }>> {
-    return this.client.request('/api/v1/auth/two-factor/disable', {
-      method: 'POST',
-      body: { code },
+
+  disableMfa(currentPassword: string, code: string): Promise<ApiResponse<MfaStatus>> {
+    return this.client.request('/api/v1/auth/mfa', {
+      method: 'DELETE',
+      body: { currentPassword, code },
     });
   }
-  regenerateRecoveryCodes(code: string): Promise<ApiResponse<RecoveryCodes>> {
-    return this.client.request('/api/v1/auth/two-factor/recovery-codes', {
-      method: 'POST',
-      body: { code },
-    });
-  }
-  sessions(): Promise<ApiResponse<AuthSession[]>> {
+
+  listSessions(): Promise<ApiResponse<SessionSummary[]>> {
     return this.client.request('/api/v1/auth/sessions');
   }
-  revokeSession(id: string): Promise<ApiResponse<{ revoked: true }>> {
-    return this.client.request(`/api/v1/auth/sessions/${encodeURIComponent(id)}`, {
-      method: 'DELETE',
-    });
+
+  revokeSession(id: string): Promise<void> {
+    return this.client.request(`/api/v1/auth/sessions/${id}`, { method: 'DELETE' });
   }
-  revokeAllSessions(): Promise<ApiResponse<{ revoked: true }>> {
+
+  revokeAllSessions(): Promise<ApiResponse<{ revoked: number }>> {
     return this.client.request('/api/v1/auth/sessions', { method: 'DELETE' });
   }
 
