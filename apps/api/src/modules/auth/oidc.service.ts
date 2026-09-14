@@ -28,20 +28,18 @@ export class OidcService {
 
   private config(): Promise<oidc.Configuration> {
     if (!this.enabled()) throw new ServiceUnavailableException('OIDC is not configured');
-    if (!this.configuration) {
-      this.configuration ??= oidc
-        .discovery(
-          new URL(this.env.get('OIDC_ISSUER_URL', { infer: true }) ?? ''),
-          this.env.get('OIDC_CLIENT_ID', { infer: true }) ?? '',
-          this.env.get('OIDC_CLIENT_SECRET', { infer: true }) ?? '',
-          undefined,
-          { execute: [oidc.enableNonRepudiationChecks] },
-        )
-        .catch((error: unknown) => {
-          this.configuration = undefined;
-          throw error;
-        });
-    }
+    this.configuration ??= oidc
+      .discovery(
+        new URL(this.env.get('OIDC_ISSUER_URL', { infer: true }) ?? ''),
+        this.env.get('OIDC_CLIENT_ID', { infer: true }) ?? '',
+        this.env.get('OIDC_CLIENT_SECRET', { infer: true }) ?? '',
+        undefined,
+        { execute: [oidc.enableNonRepudiationChecks] },
+      )
+      .catch((error: unknown) => {
+        this.configuration = undefined;
+        throw error;
+      });
     return this.configuration;
   }
 
