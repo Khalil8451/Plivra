@@ -10,7 +10,7 @@ function key(raw: string): string {
   return `mfa:${createHash('sha256').update(raw).digest('hex')}`;
 }
 export async function issueLoginChallenge(
-  user: User,
+  user: User & { roles: { role: { name: string } }[] },
   metadata: SessionMetadata,
   queue: QueueAdapter,
 ): Promise<TwoFactorChallenge> {
@@ -25,7 +25,20 @@ export async function issueLoginChallenge(
     }),
     300_000,
   );
-  return { requiresTwoFactor: true, challengeToken };
+  return {
+    requiresTwoFactor: true,
+    mfaRequired: true,
+    challengeToken,
+    expiresIn: 300,
+    user: {
+      id: user.id,
+      email: user.email,
+      firstName: user.firstName,
+      lastName: user.lastName,
+      avatarUrl: user.avatarUrl,
+      roles: user.roles.map(({ role }) => role.name),
+    },
+  };
 }
 
 export async function verifyLoginChallenge(

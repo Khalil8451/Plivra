@@ -40,10 +40,7 @@ export class SessionRepository {
     });
   }
 
-  async rotateSession(
-    raw: string,
-    metadata: SessionMetadata = {},
-  ): Promise<(RefreshToken & { raw: string }) | null> {
+  async rotateSession(raw: string): Promise<(RefreshToken & { raw: string }) | null> {
     const next = randomBytes(40).toString('hex');
     return this.prisma.$transaction(async (tx) => {
       const record = await tx.refreshToken.findUnique({
@@ -57,7 +54,7 @@ export class SessionRepository {
           revokedAt: null,
           expiresAt: { gt: new Date() },
         },
-        data: { tokenHash: hashToken(next), lastUsedAt: new Date(), ...metadata },
+        data: { tokenHash: hashToken(next), lastUsedAt: new Date() },
       });
       return result.count === 1 ? { ...record, raw: next } : null;
     });

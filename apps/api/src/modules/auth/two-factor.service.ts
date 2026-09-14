@@ -1,7 +1,9 @@
 import { BadRequestException, Injectable, UnauthorizedException } from '@nestjs/common';
 import type { Prisma, User } from '@prisma/client';
+import * as argon2 from 'argon2';
 import { SecretEncryptionService } from '../../common/security/secret-encryption.service';
 import { PrismaService } from '../../prisma/prisma.service';
+import { normalizeRecoveryCodeForVerification } from './mfa-totp.util';
 import { TotpService, parseRecoveryHashes } from './totp.service';
 
 @Injectable()
@@ -57,6 +59,7 @@ export class TwoFactorService {
         },
         data: {
           twoFactorEnabled: true,
+          mfaEnabledAt: new Date(),
           twoFactorLastCounter: result.timeStep,
           twoFactorRecoveryCodes: JSON.stringify(recovery.hashes),
         },
@@ -80,6 +83,9 @@ export class TwoFactorService {
         where: { id: userId },
         data: {
           twoFactorEnabled: false,
+          mfaEnabledAt: null,
+          mfaSecret: null,
+          mfaRecoveryCodes: [],
           twoFactorSecret: null,
           twoFactorLastCounter: null,
           twoFactorRecoveryCodes: null,
@@ -110,7 +116,7 @@ export class TwoFactorService {
     const user = await tx.user.findUnique({ where: { id: userId } });
     if (!user?.isActive || user.trashedAt || !user.twoFactorEnabled || !user.twoFactorSecret)
       throw new UnauthorizedException('Two-factor authentication is unavailable');
-    const data = this.verifyCode(user, code);
+    const data = await this.verifyCode(user, code);
     // Compare-and-swap serializes concurrent codes, including recovery-code reuse.
     const changed = await tx.user.updateMany({
       where: {
@@ -126,7 +132,7 @@ export class TwoFactorService {
     if (!changed.count) throw new UnauthorizedException('Code already used. Try a new code');
   }
 
-  private verifyCode(user: User, code: string): Prisma.UserUpdateManyMutationInput {
+  private async verifyCode(user: User, code: string): Promise<Prisma.UserUpdateManyMutationInput> {
     if (!user.twoFactorSecret)
       throw new UnauthorizedException('Two-factor authentication is unavailable');
     const secret = this.encryption.decrypt(user.twoFactorSecret);
@@ -136,11 +142,21 @@ export class TwoFactorService {
         twoFactorLastCounter: result.timeStep,
       };
     const hashes = parseRecoveryHashes(user.twoFactorRecoveryCodes);
-    const index = this.totp.verifyRecoveryCode(code, hashes);
+    let index = this.totp.verifyRecoveryCode(code, hashes);
+    index ??= await this.legacyRecoveryIndex(code, hashes);
     if (index === null)
       throw new UnauthorizedException('Invalid or previously used authentication code');
     hashes.splice(index, 1);
     return { twoFactorRecoveryCodes: JSON.stringify(hashes) };
+  }
+
+  private async legacyRecoveryIndex(code: string, hashes: string[]): Promise<number | null> {
+    const normalized = normalizeRecoveryCodeForVerification(code);
+    for (let index = 0; index < hashes.length; index++) {
+      const hash = hashes[index];
+      if (hash?.startsWith('$argon2') && (await argon2.verify(hash, normalized))) return index;
+    }
+    return null;
   }
 
   private revokeOthers(

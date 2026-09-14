@@ -5,6 +5,7 @@ import {
   ForbiddenException,
   Get,
   Header,
+  HttpCode,
   Param,
   Post,
 } from '@nestjs/common';
@@ -102,16 +103,16 @@ export class AccountSecurityController {
   }
 
   @Delete('sessions/:id')
-  async revoke(@CurrentUser() user: AuthUser, @Param('id') id: string): Data<{ revoked: true }> {
+  @HttpCode(204)
+  async revoke(@CurrentUser() user: AuthUser, @Param('id') id: string): Promise<void> {
     this.interactive(user);
     await this.repo.revokeSession(user.id, id);
-    return { data: { revoked: true } };
   }
 
   @Delete('sessions')
-  async revokeAll(@CurrentUser() user: AuthUser): Data<{ revoked: true }> {
+  async revokeAll(@CurrentUser() user: AuthUser): Data<{ revoked: number }> {
     this.interactive(user);
-    await this.repo.revokeAllRefreshTokensForUser(user.id);
-    return { data: { revoked: true } };
+    const result = await this.repo.revokeAllRefreshTokensForUser(user.id);
+    return { data: { revoked: result.count } };
   }
 }
