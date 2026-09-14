@@ -1,7 +1,10 @@
 import type { INestApplication } from '@nestjs/common';
 import * as argon2 from 'argon2';
 import { randomUUID } from 'crypto';
+import { readFileSync } from 'fs';
 import { generateSync } from 'otplib';
+import { join } from 'path';
+import { SecretEncryptionService } from '../src/common/security/secret-encryption.service';
 import { AuthService } from '../src/modules/auth/auth.service';
 import { PrismaService } from '../src/prisma/prisma.service';
 import { bearer, createTestApp, httpServer, login } from './test-app';
@@ -35,7 +38,11 @@ describe('Trust and access (e2e)', () => {
   it('enforces MFA for passwords and OAuth, consumes codes once, and revokes access immediately', async () => {
     const server = httpServer(app);
     const primary = async (): Promise<request.Response> =>
-      request(server).post('/api/v1/auth/login').send({ email, password }).expect(200);
+      request(server)
+        .post('/api/v1/auth/login')
+        .set('User-Agent', 'Trust test browser')
+        .send({ email, password })
+        .expect(200);
     const first = (await primary()).body.data;
     const oldDevice = (await primary()).body.data;
     const setup = await request(server)
@@ -93,13 +100,11 @@ describe('Trust and access (e2e)', () => {
       .send({ challengeToken: replayChallenge, code: codes[0] })
       .expect(401);
 
-    const oauth = await app
-      .get(AuthService)
-      .oauthCallback('oidc:https://issuer.example', {
-        id: 'subject',
-        provider: 'oidc',
-        emails: [{ value: email, verified: true }],
-      });
+    const oauth = await app.get(AuthService).oauthCallback('oidc:https://issuer.example', {
+      id: 'subject',
+      provider: 'oidc',
+      emails: [{ value: email, verified: true }],
+    });
     expect(oauth).toHaveProperty('requiresTwoFactor', true);
     expect(oauth).not.toHaveProperty('accessToken');
     const oauthCode = await app.get(AuthService).issueOAuthAuthorizationCode(oauth);
@@ -145,12 +150,15 @@ describe('Trust and access (e2e)', () => {
         .set(...bearer(winner.accessToken))
         .expect(200)
     ).body.data;
+    expect(secondDevices.find((device: { current: boolean }) => device.current).userAgent).toBe(
+      'Trust test browser',
+    );
     const secondId = secondDevices.find((device: { current: boolean }) => device.current).id;
     const otherUser = await login(app);
     await request(server)
       .delete(`/api/v1/auth/sessions/${secondId}`)
       .set(...bearer(otherUser.accessToken))
-      .expect(200);
+      .expect(204);
     await request(server)
       .get('/api/v1/auth/me')
       .set(...bearer(winner.accessToken))
@@ -158,7 +166,7 @@ describe('Trust and access (e2e)', () => {
     await request(server)
       .delete(`/api/v1/auth/sessions/${secondId}`)
       .set(...bearer(first.accessToken))
-      .expect(200);
+      .expect(204);
     await request(server)
       .get('/api/v1/auth/me')
       .set(...bearer(winner.accessToken))
@@ -193,5 +201,43 @@ describe('Trust and access (e2e)', () => {
       .get('/api/v1/auth/me')
       .set(...bearer(first.accessToken))
       .expect(401);
+  });
+  it('preserves existing MFA enrollments and Argon2 recovery codes through migration', async () => {
+    const secret = 'JBSWY3DPEHPK3PXPJBSWY3DPEHPK3PXP';
+    const hash = await argon2.hash('ABCD1234ABCD');
+    await prisma.user.update({
+      where: { id: userId },
+      data: {
+        twoFactorEnabled: false,
+        mfaSecret: app.get(SecretEncryptionService).encrypt(secret),
+        mfaEnabledAt: new Date(),
+        mfaRecoveryCodes: [hash],
+      },
+    });
+    const migration = readFileSync(
+      join(__dirname, '../prisma/migrations/20260915000000_trust_access/migration.sql'),
+      'utf8',
+    );
+    for (const statement of migration.split(';').filter((part) => part.trim()))
+      await prisma.$executeRawUnsafe(statement);
+    const server = httpServer(app);
+    const pending = await request(server)
+      .post('/api/v1/auth/login')
+      .send({ email, password })
+      .expect(200);
+    expect(pending.body.data.mfaRequired).toBe(true);
+    const signedIn = await request(server)
+      .post('/api/v1/auth/mfa/challenge')
+      .send({ challengeToken: pending.body.data.challengeToken, code: 'ABCD-1234-ABCD' })
+      .expect(200);
+    const status = await request(server)
+      .get('/api/v1/auth/mfa')
+      .set(...bearer(signedIn.body.data.accessToken))
+      .expect(200);
+    expect(status.body.data).toMatchObject({ enabled: true, recoveryCodeCount: 0 });
+    await request(server)
+      .post('/api/v1/auth/mfa/setup')
+      .set(...bearer(signedIn.body.data.accessToken))
+      .expect(400);
   });
 });
