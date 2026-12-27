@@ -88,8 +88,8 @@ plivra.setAccessToken(token);
 
 The client exposes a resource for every Plivra API domain:
 
-| Resource             | Description                                      |
-| -------------------- | ------------------------------------------------ |
+| Resource               | Description                                      |
+| ---------------------- | ------------------------------------------------ |
 | `plivra.entries(type)` | CRUD for content entries, versioning, scheduling |
 | `plivra.contentTypes`  | Manage content type schemas                      |
 | `plivra.media`         | Upload and manage media files                    |

@@ -1,5 +1,5 @@
-import type { PluginStorageAdapter } from '@plivra-cms/plugin-sdk';
 import { Injectable } from '@nestjs/common';
+import type { PluginStorageAdapter } from '@plivra-cms/plugin-sdk';
 import { PluginExtensionRegistry } from '../../plugin/plugin-extension.registry';
 import type { StorageAdapter, StorageProviderId } from './storage.adapter';
 

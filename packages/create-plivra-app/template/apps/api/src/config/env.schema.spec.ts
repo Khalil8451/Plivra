@@ -60,7 +60,9 @@ describe('validateEnv', () => {
     });
 
     it('rejects a PLIVRA_API_URL that is not a URL', () => {
-      expect(() => validateEnv({ ...BASE_ENV, PLIVRA_API_URL: 'not-a-url' })).toThrow(/PLIVRA_API_URL/);
+      expect(() => validateEnv({ ...BASE_ENV, PLIVRA_API_URL: 'not-a-url' })).toThrow(
+        /PLIVRA_API_URL/,
+      );
     });
 
     it('accepts the blank placeholders .env.example ships', () => {

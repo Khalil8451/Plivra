@@ -93,7 +93,9 @@ export class MeilisearchPlugin implements IPlivraPlugin {
     this.client = new Meilisearch({ host, apiKey });
 
     if (!this.api.isConfigured) {
-      this.warn('PLIVRA_API_TOKEN not set — entries cannot be read back and nothing will be indexed');
+      this.warn(
+        'PLIVRA_API_TOKEN not set — entries cannot be read back and nothing will be indexed',
+      );
     }
 
     ctx.on(PluginHook.CONTENT_PUBLISHED, (payload) => this.onUpsert(payload));

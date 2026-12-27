@@ -21,7 +21,12 @@ import {
   SheetTitle,
 } from '@/components/ui/sheet';
 import { Switch } from '@/components/ui/switch';
-import type { AddFieldBody, ContentField, ContentFieldType, UpdateFieldBody } from '@plivra-cms/sdk';
+import type {
+  AddFieldBody,
+  ContentField,
+  ContentFieldType,
+  UpdateFieldBody,
+} from '@plivra-cms/sdk';
 import { type ChangeEvent, type JSX, type ReactNode } from 'react';
 import { FieldTypeConfig } from './field-type-config';
 import { useFieldDrawer } from './use-field-drawer';

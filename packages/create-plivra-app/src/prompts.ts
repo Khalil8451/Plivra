@@ -11,7 +11,7 @@ import type {
 
 const BANNER = `
   Plivra CMS
-  Write once. Publish everywhere — v1.0.0
+  Write once. Publish everywhere.
 `;
 
 function abortIfCancelled<T>(value: T | symbol): T {

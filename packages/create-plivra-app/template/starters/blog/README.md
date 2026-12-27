@@ -8,11 +8,11 @@ It ships with a home page, a paginated blog index, post detail pages, category p
 
 The starter reads **only published** content from the public Delivery API (`/api/v1/delivery/*`) — no admin token required:
 
-| Data           | Endpoint                                       |
-| -------------- | ---------------------------------------------- |
-| Post list      | `GET /api/v1/delivery/content/blog-post`       |
-| Single post    | `GET /api/v1/delivery/content/blog-post/:slug` |
-| Categories     | `GET /api/v1/delivery/content/blog-category`   |
+| Data             | Endpoint                                       |
+| ---------------- | ---------------------------------------------- |
+| Post list        | `GET /api/v1/delivery/content/blog-post`       |
+| Single post      | `GET /api/v1/delivery/content/blog-post/:slug` |
+| Categories       | `GET /api/v1/delivery/content/blog-category`   |
 | Sitemap (Plivra) | `GET /api/v1/delivery/sitemap.xml`             |
 
 Fetching is centralised in [`src/lib/plivra.ts`](src/lib/plivra.ts) (`deliveryFetch`) and [`src/lib/content.ts`](src/lib/content.ts). The `@plivra-cms/sdk` client is also exported from `plivra.ts` for any authenticated/admin needs, but the public pages do not require it.
@@ -39,14 +39,14 @@ Create and **publish** a few `Blog Post` entries in the Plivra admin panel, then
 
 ## Environment variables
 
-| Variable                       | Required | Default                 | Description                                                              |
-| ------------------------------ | -------- | ----------------------- | ------------------------------------------------------------------------ |
-| `PLIVRA_API_URL`                 | yes      | `http://localhost:3000` | Bare origin of the Plivra API (no `/api/v1` — it is appended for you).     |
-| `PLIVRA_API_KEY`                 | no       | —                       | Optional read-only delivery key (`X-Plivra-Key`) for SSR rate limits/CORS. |
-| `PLIVRA_LOCALE`                  | no       | `en`                    | Locale requested from the Delivery API.                                  |
-| `NEXT_PUBLIC_SITE_URL`         | no       | `http://localhost:3002` | Public URL of this site (used in canonical URLs, sitemap, feed).         |
-| `NEXT_PUBLIC_SITE_NAME`        | no       | `My Blog`               | Site name shown in the nav and feed.                                     |
-| `NEXT_PUBLIC_SITE_DESCRIPTION` | no       | —                       | Site description used in the RSS feed.                                   |
+| Variable                       | Required | Default                 | Description                                                                |
+| ------------------------------ | -------- | ----------------------- | -------------------------------------------------------------------------- |
+| `PLIVRA_API_URL`               | yes      | `http://localhost:3000` | Bare origin of the Plivra API (no `/api/v1` — it is appended for you).     |
+| `PLIVRA_API_KEY`               | no       | —                       | Optional read-only delivery key (`X-Plivra-Key`) for SSR rate limits/CORS. |
+| `PLIVRA_LOCALE`                | no       | `en`                    | Locale requested from the Delivery API.                                    |
+| `NEXT_PUBLIC_SITE_URL`         | no       | `http://localhost:3002` | Public URL of this site (used in canonical URLs, sitemap, feed).           |
+| `NEXT_PUBLIC_SITE_NAME`        | no       | `My Blog`               | Site name shown in the nav and feed.                                       |
+| `NEXT_PUBLIC_SITE_DESCRIPTION` | no       | —                       | Site description used in the RSS feed.                                     |
 
 ## Content model
 
@@ -66,7 +66,7 @@ The TypeScript shapes for these live in [`src/types/index.ts`](src/types/index.t
 | `pnpm start`     | Serve the production build on port 3002. |
 | `pnpm lint`      | ESLint over `src`.                       |
 | `pnpm typecheck` | `tsc --noEmit`.                          |
-| `pnpm seed`      | Create the blog content types in Plivra.   |
+| `pnpm seed`      | Create the blog content types in Plivra. |
 
 ## Project structure
 

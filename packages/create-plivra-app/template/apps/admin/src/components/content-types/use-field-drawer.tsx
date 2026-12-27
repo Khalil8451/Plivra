@@ -1,4 +1,9 @@
-import type { AddFieldBody, ContentField, ContentFieldType, UpdateFieldBody } from '@plivra-cms/sdk';
+import type {
+  AddFieldBody,
+  ContentField,
+  ContentFieldType,
+  UpdateFieldBody,
+} from '@plivra-cms/sdk';
 import { useCallback, useEffect, useState, type ChangeEvent } from 'react';
 
 interface UseFieldDrawerParams {

@@ -11,7 +11,7 @@ import { mkdtemp, readFile, rm, stat } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { test } from 'node:test';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 import { promisify } from 'node:util';
 
 const execFileAsync = promisify(execFile);
@@ -246,7 +246,7 @@ test('selected plugins, locales, and frontend starter change the generated sourc
   const tmp = await mkdtemp(join(tmpdir(), 'plivra-options-'));
   const target = join(tmp, 'selected-project');
   t.after(async () => rm(tmp, { recursive: true, force: true }));
-  const { scaffoldProject } = await import(SCAFFOLD_MODULE);
+  const { scaffoldProject } = await import(pathToFileURL(SCAFFOLD_MODULE).href);
 
   await scaffoldProject(
     {

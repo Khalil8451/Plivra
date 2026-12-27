@@ -33,7 +33,9 @@ export class SearchController {
   @Get()
   @ApiBearerAuth()
   @Roles(SYSTEM_ROLES.VIEWER, SYSTEM_ROLES.EDITOR, SYSTEM_ROLES.ADMIN, SYSTEM_ROLES.SUPER_ADMIN)
-  @ApiOperation({ summary: 'Full-text search via Meilisearch (requires plivra-plugin-meilisearch)' })
+  @ApiOperation({
+    summary: 'Full-text search via Meilisearch (requires plivra-plugin-meilisearch)',
+  })
   async search(@Query() query: SearchQueryDto): Promise<SearchResponse> {
     const { q, type } = query;
     const host = process.env['MEILISEARCH_HOST'];

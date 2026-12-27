@@ -33,15 +33,15 @@ npx create-plivra-app@latest my-project
 
 The CLI walks you through a short set of interactive prompts and generates a complete `docker-compose.yml`-based project with:
 
-| Prompt               | Options                                                          |
-| -------------------- | ---------------------------------------------------------------- |
-| **Project name**     | Any lowercase slug                                               |
-| **API port**         | Default `3000` — auto-suggests a free port if taken              |
-| **i18n**             | Enable multi-language support (ar, fr, de, es, pt, zh, ja)       |
-| **Storage provider** | Local filesystem · Cloudflare R2 · Amazon S3 · MinIO             |
-| **Plugins**          | Meilisearch · Stripe · Resend · R2 · Sentry                      |
+| Prompt               | Options                                                            |
+| -------------------- | ------------------------------------------------------------------ |
+| **Project name**     | Any lowercase slug                                                 |
+| **API port**         | Default `3000` — auto-suggests a free port if taken                |
+| **i18n**             | Enable multi-language support (ar, fr, de, es, pt, zh, ja)         |
+| **Storage provider** | Local filesystem · Cloudflare R2 · Amazon S3 · MinIO               |
+| **Plugins**          | Meilisearch · Stripe · Resend · R2 · Sentry                        |
 | **Frontend starter** | None · Blog template · Docs template (Next.js + `@plivra-cms/sdk`) |
-| **Deploy config**    | None · Railway · Render · Vercel                                 |
+| **Deploy config**    | None · Railway · Render · Vercel                                   |
 
 ---
 

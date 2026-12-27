@@ -1,7 +1,12 @@
 'use client';
 
 import { useApiClient } from '@/lib/session';
-import type { ContentEntryDetail, EntryReviewStatus, EntryStatus, PlivraClient } from '@plivra-cms/sdk';
+import type {
+  ContentEntryDetail,
+  EntryReviewStatus,
+  EntryStatus,
+  PlivraClient,
+} from '@plivra-cms/sdk';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useToast } from '../ui/use-toast';
 import { buildSeoMetaBody } from './seo-meta-body';

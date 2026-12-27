@@ -13,7 +13,7 @@ The starter reads **only published** content from the public Delivery API (`/api
 | All doc pages     | `GET /api/v1/delivery/content/doc-page`        |
 | Single doc page   | `GET /api/v1/delivery/content/doc-page/:slug`  |
 | Changelog entries | `GET /api/v1/delivery/content/changelog-entry` |
-| Sitemap (Plivra)    | `GET /api/v1/delivery/sitemap.xml`             |
+| Sitemap (Plivra)  | `GET /api/v1/delivery/sitemap.xml`             |
 
 Fetching is centralised in [`src/lib/plivra.ts`](src/lib/plivra.ts) (`deliveryFetch`) and [`src/lib/content.ts`](src/lib/content.ts). The sidebar is built from all `doc-page` entries grouped by `categorySlug` and sorted by `order`.
 
@@ -39,14 +39,14 @@ Create and **publish** a few `Documentation Page` entries in the Plivra admin pa
 
 ## Environment variables
 
-| Variable                       | Required | Default                 | Description                                                              |
-| ------------------------------ | -------- | ----------------------- | ------------------------------------------------------------------------ |
-| `PLIVRA_API_URL`                 | yes      | `http://localhost:3000` | Bare origin of the Plivra API (no `/api/v1` — it is appended for you).     |
-| `PLIVRA_API_KEY`                 | no       | —                       | Optional read-only delivery key (`X-Plivra-Key`) for SSR rate limits/CORS. |
-| `PLIVRA_LOCALE`                  | no       | `en`                    | Locale requested from the Delivery API.                                  |
-| `NEXT_PUBLIC_SITE_URL`         | no       | `http://localhost:3003` | Public URL of this site (used in canonical URLs and the sitemap).        |
-| `NEXT_PUBLIC_SITE_NAME`        | no       | `My Docs`               | Site name shown in the nav.                                              |
-| `NEXT_PUBLIC_SITE_DESCRIPTION` | no       | —                       | Site description.                                                        |
+| Variable                       | Required | Default                 | Description                                                                |
+| ------------------------------ | -------- | ----------------------- | -------------------------------------------------------------------------- |
+| `PLIVRA_API_URL`               | yes      | `http://localhost:3000` | Bare origin of the Plivra API (no `/api/v1` — it is appended for you).     |
+| `PLIVRA_API_KEY`               | no       | —                       | Optional read-only delivery key (`X-Plivra-Key`) for SSR rate limits/CORS. |
+| `PLIVRA_LOCALE`                | no       | `en`                    | Locale requested from the Delivery API.                                    |
+| `NEXT_PUBLIC_SITE_URL`         | no       | `http://localhost:3003` | Public URL of this site (used in canonical URLs and the sitemap).          |
+| `NEXT_PUBLIC_SITE_NAME`        | no       | `My Docs`               | Site name shown in the nav.                                                |
+| `NEXT_PUBLIC_SITE_DESCRIPTION` | no       | —                       | Site description.                                                          |
 
 ## Content model
 
@@ -66,7 +66,7 @@ The TypeScript shapes for these live in [`src/types/index.ts`](src/types/index.t
 | `pnpm start`     | Serve the production build on port 3003. |
 | `pnpm lint`      | ESLint over `src`.                       |
 | `pnpm typecheck` | `tsc --noEmit`.                          |
-| `pnpm seed`      | Create the docs content types in Plivra.   |
+| `pnpm seed`      | Create the docs content types in Plivra. |
 
 ## Project structure
 

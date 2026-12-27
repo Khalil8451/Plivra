@@ -83,10 +83,11 @@ describe('McpPlatformTools', () => {
     it('warns that other replicas keep running the plugin until they restart', async () => {
       plugins.requireRegistered.mockResolvedValueOnce({ isActive: true, isSystemPlugin: false });
 
-      const result = (await tools.disablePlugin({ name: 'plivra-plugin-r2' }, AGENT, DRY)) as Record<
-        string,
-        unknown
-      >;
+      const result = (await tools.disablePlugin(
+        { name: 'plivra-plugin-r2' },
+        AGENT,
+        DRY,
+      )) as Record<string, unknown>;
 
       expect(result['wouldChange']).toBe(true);
       expect(String(result['note'])).toMatch(/restart/i);

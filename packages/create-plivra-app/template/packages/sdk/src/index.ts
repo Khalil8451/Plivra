@@ -110,7 +110,7 @@ export type {
   ImportWordPressBody,
   InviteUserBody,
   IssueSeverity,
-  PlivraClientOptions,
+  LoginResult,
   MediaFileDetail,
   MediaFileSummary,
   MediaFolder,
@@ -121,6 +121,7 @@ export type {
   MfaSetupVerified,
   MfaStatus,
   Permission,
+  PlivraClientOptions,
   PublishEntryBody,
   Redirect,
   RedirectType,
@@ -159,3 +160,12 @@ export type {
 } from './webhooks-resource.js';
 /** OAuth provider identifier — pass to `client.auth.getOAuthUrl()`. */
 export type OAuthProvider = 'google' | 'github';
+
+export type {
+  AuthProviders,
+  AuthSession,
+  RecoveryCodes,
+  TwoFactorChallenge,
+  TwoFactorSetup,
+  TwoFactorStatus,
+} from './auth-types.js';
