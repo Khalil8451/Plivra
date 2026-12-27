@@ -30,7 +30,12 @@ import {
   verticalListSortingStrategy,
 } from '@dnd-kit/sortable';
 import { CSS } from '@dnd-kit/utilities';
-import type { AddFieldBody, ContentField, ContentTypeDetail, UpdateFieldBody } from '@internal/client';
+import type {
+  AddFieldBody,
+  ContentField,
+  ContentTypeDetail,
+  UpdateFieldBody,
+} from '@internal/client';
 import { GripVertical, Pencil, Plus, Rows3, Trash2 } from 'lucide-react';
 import { useCallback, useState, type JSX } from 'react';
 import { FieldDrawer } from './field-drawer';

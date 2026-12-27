@@ -1,11 +1,4 @@
 import {
-  PluginHook,
-  pluginManifestSchema,
-  type IPlivraPlugin,
-  type PlivraPluginContext,
-  type PluginManifest,
-} from './contracts';
-import {
   ConflictException,
   Injectable,
   Logger,
@@ -16,6 +9,13 @@ import { EventEmitter2 } from '@nestjs/event-emitter';
 import * as fs from 'fs';
 import * as path from 'path';
 import { pathToFileURL } from 'url';
+import {
+  PluginHook,
+  pluginManifestSchema,
+  type IPlivraPlugin,
+  type PlivraPluginContext,
+  type PluginManifest,
+} from './contracts';
 import type { PluginRecord } from './dto/plugin.dto';
 import { PluginExtensionRegistry } from './plugin-extension.registry';
 import { PluginRepository } from './plugin.repository';

@@ -30,7 +30,11 @@ function buildRow(roleNames: string[], overrides: Partial<UserRow> = {}): UserRo
 }
 
 const adminActor: AuthUser = { id: 'admin-id', email: 'admin2@plivra.local', roles: ['admin'] };
-const superActor: AuthUser = { id: 'super-id', email: 'super@plivra.local', roles: ['super_admin'] };
+const superActor: AuthUser = {
+  id: 'super-id',
+  email: 'super@plivra.local',
+  roles: ['super_admin'],
+};
 
 describe('UsersService', () => {
   let repo: Mocked<UsersRepository>;
