@@ -171,9 +171,9 @@ describe('AuthService', () => {
     it('rejects on wrong password', async () => {
       repo.findUserByEmail.mockResolvedValue(buildUser());
       jest.spyOn(argon2, 'verify').mockResolvedValue(false);
-      await expect(service.login({ email: 'admin@plivra.local', password: 'wrong' })).rejects.toThrow(
-        UnauthorizedException,
-      );
+      await expect(
+        service.login({ email: 'admin@plivra.local', password: 'wrong' }),
+      ).rejects.toThrow(UnauthorizedException);
     });
   });
 
@@ -426,7 +426,10 @@ describe('AuthService', () => {
       repo.findUserByEmail.mockResolvedValue(buildUser());
 
       await expect(
-        service.oauthCallback('github', buildProfile({ emails: [{ value: 'admin@plivra.local' }] })),
+        service.oauthCallback(
+          'github',
+          buildProfile({ emails: [{ value: 'admin@plivra.local' }] }),
+        ),
       ).rejects.toThrow(UnauthorizedException);
       expect(repo.upsertOAuthAccount).not.toHaveBeenCalled();
     });

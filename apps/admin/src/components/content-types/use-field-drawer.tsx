@@ -1,4 +1,9 @@
-import type { AddFieldBody, ContentField, ContentFieldType, UpdateFieldBody } from '@internal/client';
+import type {
+  AddFieldBody,
+  ContentField,
+  ContentFieldType,
+  UpdateFieldBody,
+} from '@internal/client';
 import { useCallback, useEffect, useState, type ChangeEvent } from 'react';
 
 interface UseFieldDrawerParams {

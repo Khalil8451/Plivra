@@ -69,12 +69,28 @@ describe('known weak credential check (P0-05)', () => {
       expect(found).toEqual([]);
     });
 
-    it('queries only the known dev emails', async () => {
+    it('detects unrotated dev logins in databases restored from earlier releases', async () => {
+      const found = await findKnownWeakCredentials(
+        store([
+          { email: 'admin@previous.local', passwordHash: adminHash },
+          { email: 'admin@example.org', passwordHash: adminHash },
+          { email: 'writer@previous.local', passwordHash: rotatedHash },
+        ]),
+      );
+      expect(found).toEqual(['admin@previous.local']);
+    });
+
+    it('limits the lookup to development usernames on local domains', async () => {
       const users = store([]);
       await findKnownWeakCredentials(users);
 
       expect(users.findMany).toHaveBeenCalledWith({
-        where: { email: { in: ['admin@plivra.local', 'writer@plivra.local'] } },
+        where: {
+          OR: [
+            { email: { startsWith: 'admin@', endsWith: '.local' } },
+            { email: { startsWith: 'writer@', endsWith: '.local' } },
+          ],
+        },
         select: { email: true, passwordHash: true },
       });
     });

@@ -1,9 +1,5 @@
-import type {
-  PluginEmailTransport,
-  PluginErrorReporter,
-  PluginStorageAdapter,
-} from './contracts';
 import { Injectable } from '@nestjs/common';
+import type { PluginEmailTransport, PluginErrorReporter, PluginStorageAdapter } from './contracts';
 
 interface Owned<T> {
   owner: string;
