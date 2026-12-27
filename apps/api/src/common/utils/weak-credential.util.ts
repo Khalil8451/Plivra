@@ -35,9 +35,11 @@ export const DEV_ACCOUNTS_ENV_VAR = 'SEED_DEV_ACCOUNTS';
  */
 export const DEV_ACCOUNTS_OPT_IN = 'i-know-these-credentials-are-public';
 
-const KNOWN_DEV_CREDENTIALS: ReadonlyArray<readonly [string, string]> = DEV_ACCOUNTS.map(
-  (account) => [account.email, account.password] as const,
-);
+// Include restored development databases whose local domain predates this release.
+const DEV_LOGINS = DEV_ACCOUNTS.map(({ email, password }) => ({
+  prefix: email.slice(0, email.indexOf('@') + 1),
+  password,
+}));
 
 /** The subset of the environment that decides whether the dev logins are allowed. */
 export interface DeploymentEnv {
@@ -73,7 +75,7 @@ export function resolveDevAccountsDecision(env: DeploymentEnv): DevAccountsDecis
 
 export interface UserCredentialStore {
   findMany(args: {
-    where: { email: { in: string[] } };
+    where: { OR: Array<{ email: { startsWith: string; endsWith: string } }> };
     select: { email: true; passwordHash: true };
   }): Promise<Array<{ email: string; passwordHash: string | null }>>;
 }
@@ -81,17 +83,19 @@ export interface UserCredentialStore {
 /** Returns the emails whose stored hash still matches the publicly documented password. */
 export async function findKnownWeakCredentials(users: UserCredentialStore): Promise<string[]> {
   const rows = await users.findMany({
-    where: { email: { in: KNOWN_DEV_CREDENTIALS.map(([email]) => email) } },
+    where: {
+      OR: DEV_LOGINS.map(({ prefix }) => ({ email: { startsWith: prefix, endsWith: '.local' } })),
+    },
     select: { email: true, passwordHash: true },
   });
 
   const matched: string[] = [];
-  for (const [email, password] of KNOWN_DEV_CREDENTIALS) {
-    const row = rows.find((r) => r.email === email);
-    if (!row?.passwordHash) continue;
+  for (const { email, passwordHash } of rows) {
+    const login = DEV_LOGINS.find(({ prefix }) => email.startsWith(prefix));
+    if (!login || !passwordHash || !email.endsWith('.local')) continue;
     // A rotated password leaves the account in place but no longer matches, which
     // is exactly the remediation we want to accept.
-    const stillWeak = await argon2.verify(row.passwordHash, password).catch(() => false);
+    const stillWeak = await argon2.verify(passwordHash, login.password).catch(() => false);
     if (stillWeak) matched.push(email);
   }
   return matched;

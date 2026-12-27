@@ -2,7 +2,12 @@
 
 import { useToast } from '@/components/ui/use-toast';
 import { useApiClient } from '@/lib/session';
-import type { AssignPermissionsBody, CreateRoleBody, RoleDetail, RoleSummary } from '@internal/client';
+import type {
+  AssignPermissionsBody,
+  CreateRoleBody,
+  RoleDetail,
+  RoleSummary,
+} from '@internal/client';
 import { useTranslations } from 'next-intl';
 import { useCallback, useEffect, useState } from 'react';
 
