@@ -1,18 +1,7 @@
 /**
- * The ioredis commands this codebase issues on the connection BullMQ hands back
- * from `Queue.client`.
- *
- * That property is typed as BullMQ's `IRedisClient`, which is deliberately
- * narrow: it promises only the commands BullMQ itself calls, and it drops ones
- * it stops using. `ping` and `eval` both disappeared from it between bullmq
- * 5.76 and 5.81, which compiled fine against this repo's lockfile and broke
- * every freshly generated project, where the caret range resolves to the newer
- * release.
- *
- * The object behind the type is a full ioredis client, so the commands work.
- * Declaring the ones we depend on keeps the assertion in a single place, and
- * makes a genuine removal a compile error here rather than a runtime failure
- * spread across call sites.
+ * BullMQ 6 exposes the shared Redis client through the queue backend.
+ * Its ioredis adapter forwards ping and eval, but BullMQ only declares
+ * the commands it uses internally. Keep the extra commands scoped here.
  */
 export interface RedisCommands {
   ping(): Promise<string>;
@@ -21,6 +10,8 @@ export interface RedisCommands {
 }
 
 /** Narrows a BullMQ queue's client to the commands declared above. */
-export async function redisCommands(queue: { client: Promise<unknown> }): Promise<RedisCommands> {
-  return (await queue.client) as RedisCommands;
+export async function redisCommands(queue: {
+  getBackend(): { client: Promise<unknown> };
+}): Promise<RedisCommands> {
+  return (await queue.getBackend().client) as RedisCommands;
 }
