@@ -255,7 +255,7 @@ test('selected plugins, locales, and frontend starter change the generated sourc
       defaultLocale: 'en',
       extraLocales: ['fr', 'ja'],
       storageProvider: 'local',
-      plugins: ['resend', 'sentry'],
+      plugins: ['resend', 'sentry', 'meilisearch'],
       frontendStarter: 'blog',
       deployTarget: 'none',
     },
@@ -268,6 +268,9 @@ test('selected plugins, locales, and frontend starter change the generated sourc
   assert.equal(await exists(join(target, 'plugins', 'plivra-plugin-stripe')), false);
   assert.ok(await exists(join(target, 'apps', 'web', 'src', 'app', 'page.tsx')));
   const env = await readFile(join(target, '.env.example'), 'utf8');
+  assert.match(env, /^MEILISEARCH_HOST=http:\/\/127\.0\.0\.1:7700$/m);
+  assert.match(env, /^RESEND_API_KEY=$/m);
+  assert.match(env, /^SENTRY_DSN=$/m);
   assert.match(env, /^PLIVRA_DEFAULT_LOCALE=en$/m);
   assert.match(env, /^PLIVRA_INITIAL_LOCALES=en,fr,ja$/m);
 });
@@ -299,5 +302,8 @@ test('headless projects resolve the root TypeScript config and use the public pl
   assert.ok(await exists(join(tmp, 'LICENSE')));
   assert.match(pkg.dependencies['@plivra-cms/plugin-sdk'], /^\^\d/);
   assert.match(pkg.scripts.build, /plivra-plugin-stripe/);
-  assert.match(await readFile(join(tmp, '.env'), 'utf8'), /^PORT=3100$/m);
+  const env = await readFile(join(tmp, '.env'), 'utf8');
+  assert.match(env, /^PORT=3100$/m);
+  assert.match(env, /^STRIPE_SECRET_KEY=$/m);
+  assert.match(env, /^STRIPE_WEBHOOK_SECRET=$/m);
 });

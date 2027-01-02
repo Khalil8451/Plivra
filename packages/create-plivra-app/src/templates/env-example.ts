@@ -152,7 +152,7 @@ SMTP_FROM=noreply@{{projectName}}.local
 # ---------------------------------------------------------------------------
 # Meilisearch (@plivra-cms/plugin-meilisearch)
 # ---------------------------------------------------------------------------
-MEILISEARCH_HOST=http://meilisearch:7700
+MEILISEARCH_HOST=http://127.0.0.1:7700
 MEILISEARCH_MASTER_KEY=replace_me_with_a_random_meilisearch_key
 {{/if}}
 {{#if pluginStripe}}
@@ -160,15 +160,15 @@ MEILISEARCH_MASTER_KEY=replace_me_with_a_random_meilisearch_key
 # ---------------------------------------------------------------------------
 # Stripe (@plivra-cms/plugin-stripe)
 # ---------------------------------------------------------------------------
-STRIPE_SECRET_KEY=sk_test_replace_me
-STRIPE_WEBHOOK_SECRET=whsec_replace_me
+STRIPE_SECRET_KEY=
+STRIPE_WEBHOOK_SECRET=
 {{/if}}
 {{#if pluginResend}}
 
 # ---------------------------------------------------------------------------
 # Resend (@plivra-cms/plugin-resend)
 # ---------------------------------------------------------------------------
-RESEND_API_KEY=re_replace_me
+RESEND_API_KEY=
 {{/if}}
 {{#if pluginR2}}
 
@@ -187,6 +187,6 @@ R2_PUBLIC_URL=https://media.{{projectName}}.dev
 # ---------------------------------------------------------------------------
 # Sentry (@plivra-cms/plugin-sentry)
 # ---------------------------------------------------------------------------
-SENTRY_DSN=https://replace_me@sentry.io/replace_me
+SENTRY_DSN=
 {{/if}}
 `;
