@@ -2,11 +2,11 @@
 
 # @plivra-cms/sdk
 
-**Official TypeScript SDK for the [Plivra CMS](https://github.com/plivra-cms/plivra) API**
+**Official TypeScript SDK for the [Plivra CMS](https://github.com/Khalil8451/Plivra) API**
 
 [![npm version](https://img.shields.io/npm/v/@plivra-cms/sdk?color=blueviolet&style=flat-square)](https://www.npmjs.com/package/@plivra-cms/sdk)
 [![npm downloads](https://img.shields.io/npm/dm/@plivra-cms/sdk?style=flat-square)](https://www.npmjs.com/package/@plivra-cms/sdk)
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg?style=flat-square)](https://github.com/plivra-cms/plivra/blob/main/LICENSE)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg?style=flat-square)](https://github.com/Khalil8451/Plivra/blob/main/LICENSE)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.x-3178c6?style=flat-square&logo=typescript)](https://www.typescriptlang.org/)
 [![Node.js](https://img.shields.io/badge/Node.js-%3E%3D18-339933?style=flat-square&logo=node.js)](https://nodejs.org/)
 
@@ -210,9 +210,9 @@ import type {
 
 ## Links
 
-- [GitHub Repository](https://github.com/plivra-cms/plivra)
+- [GitHub Repository](https://github.com/Khalil8451/Plivra)
 - [npm Package](https://www.npmjs.com/package/@plivra-cms/sdk)
-- [Documentation](https://docs.plivra.dev)
+- [Documentation](https://github.com/Khalil8451/Plivra#readme)
 - [Plugin SDK (`@plivra-cms/plugin-sdk`)](https://www.npmjs.com/package/@plivra-cms/plugin-sdk)
 - [Scaffolding CLI (`create-plivra-app`)](https://www.npmjs.com/package/create-plivra-app)
 
@@ -224,12 +224,12 @@ Plivra is an open-source, AI-native, developer-first headless CMS built on NestJ
 
 ---
 
-## Author
+## Maintainer
 
-Built and maintained by **Oday Bakkour** — [oday-bakkour.com](https://oday-bakkour.com)
+The Plivra TypeScript SDK is maintained by **Mohamed Khalil Guesmi**.
 
 ---
 
 ## License
 
-[MIT](https://github.com/plivra-cms/plivra/blob/main/LICENSE) © 2026 Oday Bakkour
+[MIT](https://github.com/Khalil8451/Plivra/blob/main/LICENSE)

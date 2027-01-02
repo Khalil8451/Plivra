@@ -7,7 +7,7 @@ import { Progress } from '@/components/ui/progress';
 import { Sheet, SheetBody, SheetContent, SheetHeader, SheetTitle } from '@/components/ui/sheet';
 import { Skeleton } from '@/components/ui/skeleton';
 import { cn } from '@/lib/utils';
-import type { IssueSeverity, SeoScore } from '@internal/client';
+import type { IssueSeverity, SeoScore } from '@plivra-cms/sdk';
 import { ShieldCheck } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { useState, type JSX } from 'react';

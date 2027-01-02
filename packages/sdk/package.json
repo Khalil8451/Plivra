@@ -37,11 +37,18 @@
   ],
   "repository": {
     "type": "git",
-    "url": "https://github.com/plivra-cms/plivra.git",
+    "url": "git+https://github.com/Khalil8451/Plivra.git",
     "directory": "packages/sdk"
   },
-  "homepage": "https://docs.plivra.dev",
+  "homepage": "https://github.com/Khalil8451/Plivra#readme",
   "engines": {
     "node": ">=18"
-  }
+  },
+  "bugs": {
+    "url": "https://github.com/Khalil8451/Plivra/issues"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "author": "Mohamed Khalil Guesmi"
 }

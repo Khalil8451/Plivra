@@ -2,7 +2,7 @@
 
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { useApiClient, useSession } from '@/lib/session';
-import type { TrashedItem, TrashModel } from '@internal/client';
+import type { TrashedItem, TrashModel } from '@plivra-cms/sdk';
 import { useTranslations } from 'next-intl';
 import { useCallback, useEffect, useState, type JSX } from 'react';
 import { TrashTable } from './trash-table';

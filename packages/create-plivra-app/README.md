@@ -2,11 +2,11 @@
 
 # create-plivra-app
 
-**Scaffold a new [Plivra CMS](https://github.com/plivra-cms/plivra) project in seconds**
+**Scaffold a new [Plivra CMS](https://github.com/Khalil8451/Plivra) project in seconds**
 
 [![npm version](https://img.shields.io/npm/v/create-plivra-app?color=blueviolet&style=flat-square)](https://www.npmjs.com/package/create-plivra-app)
 [![npm downloads](https://img.shields.io/npm/dm/create-plivra-app?style=flat-square)](https://www.npmjs.com/package/create-plivra-app)
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg?style=flat-square)](https://github.com/plivra-cms/plivra/blob/main/LICENSE)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg?style=flat-square)](https://github.com/Khalil8451/Plivra/blob/main/LICENSE)
 [![Node.js](https://img.shields.io/badge/Node.js-%3E%3D20-339933?style=flat-square&logo=node.js)](https://nodejs.org/)
 
 > Interactive CLI to generate a production-ready Plivra CMS project — with Docker Compose, optional plugins, frontend starters, and deploy configs included.
@@ -59,9 +59,15 @@ npx create-plivra-app my-project --skip-interactive
 
 ```bash
 cd my-project
-nano .env               # Set JWT_SECRET and review settings
-docker-compose up       # Start the full stack
+docker compose up -d --wait
+npm run db:migrate
+npm run db:seed
+npm run dev
 ```
+
+These commands assume npm. Use your selected package manager for the same scripts.
+Open the admin setup page at http://localhost:3001/admin/setup to create the first account.
+Use the API setup endpoint for a headless project.
 
 | Service      | URL                              |
 | ------------ | -------------------------------- |
@@ -74,16 +80,16 @@ docker-compose up       # Start the full stack
 ## Requirements
 
 - **Node.js** ≥ 20
-- **Docker** + **Docker Compose** (for running the generated project)
+- **Docker Compose** or local PostgreSQL and Redis servers
 
 ---
 
 ## Documentation
 
-Full docs at **[docs.plivra.dev](https://docs.plivra.dev)**
+Full docs at **[Plivra on GitHub](https://github.com/Khalil8451/Plivra#readme)**
 
 ---
 
 ## License
 
-MIT © [Plivra CMS](https://github.com/plivra-cms/plivra)
+MIT © [Plivra CMS](https://github.com/Khalil8451/Plivra)

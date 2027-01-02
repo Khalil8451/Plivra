@@ -25,7 +25,7 @@ import {
 } from '@/components/ui/table';
 import { Hint } from '@/components/ui/tooltip';
 import { getInitials } from '@/lib/utils';
-import type { UserSummary } from '@internal/client';
+import type { UserSummary } from '@plivra-cms/sdk';
 import { MailX, Pencil, Search, Send, Trash2, UserPlus, Users } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import Link from 'next/link';

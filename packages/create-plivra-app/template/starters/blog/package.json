@@ -1,7 +1,7 @@
 {
   "name": "@plivra-cms/web-blog",
   "version": "0.1.0",
-  "description": "Plivra CMS \u2014 Next.js Blog Starter Template",
+  "description": "Plivra CMS — Next.js Blog Starter Template",
   "private": true,
   "scripts": {
     "dev": "next dev --port 3002",
@@ -9,11 +9,12 @@
     "start": "next start --port 3002",
     "lint": "eslint \"src/**/*.{ts,tsx}\" --no-error-on-unmatched-pattern",
     "typecheck": "tsc --noEmit",
-    "seed": "tsx scripts/seed-content-types.ts"
+    "seed": "tsx scripts/seed-content-types.ts",
+    "test": "tsx --test test/client.test.mjs"
   },
   "dependencies": {
     "@plivra-cms/sdk": "workspace:*",
-    "next": "^16.3.1",
+    "next": "~16.4.6",
     "react": "^19.2.8",
     "react-dom": "^19.2.8"
   },

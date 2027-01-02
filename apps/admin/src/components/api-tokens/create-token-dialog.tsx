@@ -18,7 +18,7 @@ import {
   SelectValue,
 } from '@/components/ui/select';
 import { Textarea } from '@/components/ui/textarea';
-import type { CreateApiTokenBody, TokenScope } from '@internal/client';
+import type { CreateApiTokenBody, TokenScope } from '@plivra-cms/sdk';
 import { useTranslations } from 'next-intl';
 import { useState, type JSX } from 'react';
 

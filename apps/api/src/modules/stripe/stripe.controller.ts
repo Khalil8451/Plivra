@@ -33,7 +33,7 @@ export class StripeController {
   @Post('webhook')
   @Public()
   @HttpCode(HttpStatus.OK)
-  @ApiOperation({ summary: 'Receive Stripe webhook events' })
+  @ApiOperation({ summary: 'Receive Stripe webhook events (requires plivra-plugin-stripe)' })
   async handleWebhook(
     @Req() req: RawBodyRequest<Request>,
     @Headers('stripe-signature') signature: string,

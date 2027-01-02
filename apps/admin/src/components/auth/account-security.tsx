@@ -8,7 +8,7 @@ import { Label } from '@/components/ui/label';
 import { adminRoute } from '@/config/env';
 import { createApiClient } from '@/lib/api';
 import { useSession } from '@/lib/session';
-import type { AuthSession, TwoFactorSetup, TwoFactorStatus } from '@internal/client';
+import type { AuthSession, TwoFactorSetup, TwoFactorStatus } from '@plivra-cms/sdk';
 import { useCallback, useEffect, useState, type JSX } from 'react';
 
 export function AccountSecurity(): JSX.Element {

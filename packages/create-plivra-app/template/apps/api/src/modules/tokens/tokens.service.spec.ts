@@ -9,7 +9,7 @@ function buildRow(over: Partial<ApiTokenRow> = {}): ApiTokenRow {
   return {
     id: 't1',
     userId: 'owner',
-    name: 'CI token',
+    name: 'Test token',
     prefix: 'plivra_abcd',
     scope: TokenScope.READ_ONLY,
     scopeData: null,
@@ -58,7 +58,7 @@ describe('TokensService', () => {
     it('returns the plaintext token exactly once (show-once) alongside the summary', async () => {
       repo.create.mockResolvedValue({ raw: 'plivra_abcd.secretpart', record: buildRow() });
       const result = await service.create('owner', {
-        name: 'CI token',
+        name: 'Test token',
         scope: TokenScope.READ_ONLY,
       });
       expect(result.data.token).toBe('plivra_abcd.secretpart');

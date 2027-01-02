@@ -10,7 +10,7 @@ import {
   TableHeader,
   TableRow,
 } from '@/components/ui/table';
-import type { ContentEntrySummary } from '@internal/client';
+import type { ContentEntrySummary } from '@plivra-cms/sdk';
 import { useTranslations } from 'next-intl';
 import Link from 'next/link';
 import type { JSX } from 'react';

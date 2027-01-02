@@ -53,7 +53,11 @@ export class PluginLoaderService implements OnApplicationBootstrap {
   private readonly instances = new Map<string, IPlivraPlugin>();
   private readonly cleanups = new Map<string, Array<() => void | Promise<void>>>();
   private readonly pluginsRoot = path.resolve(
-    process.env['PLUGINS_ROOT'] ?? path.join(process.cwd(), 'plugins'),
+    process.env['PLUGINS_ROOT'] ??
+      (path.basename(process.cwd()) === 'api' &&
+      path.basename(path.dirname(process.cwd())) === 'apps'
+        ? '../../plugins'
+        : 'plugins'),
   );
 
   constructor(

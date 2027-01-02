@@ -5,7 +5,7 @@ import { EmptyState } from '@/components/ui/empty-state';
 import { PageHeader } from '@/components/ui/page-header';
 import { Skeleton } from '@/components/ui/skeleton';
 import { useApiResource } from '@/lib/use-api-resource';
-import type { ContentEntryDetail, ContentTypeDetail } from '@internal/client';
+import type { ContentEntryDetail, ContentTypeDetail } from '@plivra-cms/sdk';
 import { FileWarning } from 'lucide-react';
 import Link from 'next/link';
 import type { JSX } from 'react';

@@ -15,7 +15,7 @@ import {
   TableRow,
 } from '@/components/ui/table';
 import { Hint } from '@/components/ui/tooltip';
-import type { AgentTokenSummary } from '@internal/client';
+import type { AgentTokenSummary } from '@plivra-cms/sdk';
 import { Bot, Plus, Trash2 } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { useState, type JSX } from 'react';

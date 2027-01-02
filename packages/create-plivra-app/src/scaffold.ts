@@ -2,7 +2,7 @@ import { randomBytes } from 'crypto';
 import { execa } from 'execa';
 import { cp, mkdir, readFile, rm, writeFile } from 'fs/promises';
 import Handlebars from 'handlebars';
-import { dirname, join } from 'path';
+import { dirname, join, sep } from 'path';
 import { fileURLToPath } from 'url';
 import { buildContext, resolvePmVersion, type TemplateContext } from './template-context.js';
 import {
@@ -189,7 +189,7 @@ async function scaffoldMonorepo(
   await cp(TEMPLATE_DIR, targetDir, {
     recursive: true,
     filter: (src) => {
-      const rel = src.replace(TEMPLATE_DIR, '');
+      const rel = src.slice(TEMPLATE_DIR.length).split(sep).join('/');
       return (
         !rel.includes('node_modules') &&
         !rel.includes('/.next') &&
@@ -234,11 +234,12 @@ async function scaffoldApiOnly(
 ): Promise<void> {
   await mkdir(targetDir, { recursive: true });
 
+  await cp(join(TEMPLATE_DIR, 'LICENSE'), join(targetDir, 'LICENSE'));
   const apiTemplateDir = join(TEMPLATE_DIR, 'apps', 'api');
   await cp(apiTemplateDir, targetDir, {
     recursive: true,
     filter: (src) => {
-      const rel = src.replace(apiTemplateDir, '');
+      const rel = src.slice(apiTemplateDir.length).split(sep).join('/');
       return (
         !rel.includes('node_modules') && !rel.includes('/dist') && !rel.endsWith('.tsbuildinfo')
       );
@@ -254,6 +255,11 @@ async function scaffoldApiOnly(
       });
   }
   await cp(join(TEMPLATE_DIR, 'tsconfig.base.json'), join(targetDir, 'tsconfig.base.json'));
+
+  // The headless layout puts the API at the project root instead of apps/api.
+  const config = join(targetDir, 'tsconfig.json');
+  const tsconfig = await readFile(config, 'utf-8');
+  await writeFile(config, tsconfig.replace('../../tsconfig.base.json', './tsconfig.base.json'));
 
   const files = getApiOnlyGeneratedFiles(ctx, opts);
   for (const file of files) {

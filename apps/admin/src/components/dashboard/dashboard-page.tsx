@@ -5,11 +5,7 @@ import { PageHeader } from '@/components/ui/page-header';
 import { Skeleton, SkeletonText } from '@/components/ui/skeleton';
 import { useSession } from '@/lib/session';
 import type { Session } from '@/types';
-import type {
-  DashboardActivityEntry,
-  DashboardQueueHealth,
-  DashboardStats,
-} from '@internal/client';
+import type { DashboardActivityEntry, DashboardQueueHealth, DashboardStats } from '@plivra-cms/sdk';
 import { useTranslations } from 'next-intl';
 import type { JSX } from 'react';
 import { ActivityFeed } from './activity-feed';

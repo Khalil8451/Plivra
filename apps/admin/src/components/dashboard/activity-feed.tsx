@@ -4,7 +4,7 @@ import { Badge } from '@/components/ui/badge';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { EmptyState } from '@/components/ui/empty-state';
 import { cn } from '@/lib/utils';
-import type { DashboardActivityEntry } from '@internal/client';
+import type { DashboardActivityEntry } from '@plivra-cms/sdk';
 import { History } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import type { JSX } from 'react';

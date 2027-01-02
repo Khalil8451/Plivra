@@ -142,7 +142,7 @@ export function SubmissionsPageClient({
   /**
    * The export route requires a bearer token, so it cannot be a plain <a href>:
    * the browser would send no Authorization header and get a 401. Fetch it
-   * through the SDK and hand the blob to a temporary object URL instead.
+   * through the client and hand the blob to a temporary object URL instead.
    */
   const downloadCsv = useCallback(async (): Promise<void> => {
     const blob = await client.forms.exportCsv(formId);

@@ -44,14 +44,15 @@ function printSuccess(opts: ProjectOptions): void {
         `  ${pc.dim('$')} cd ${opts.projectName}`,
         `  ${pc.dim('#')} ${pc.dim('.env is already created, with a generated JWT_SECRET — set your DB credentials')}`,
         `  ${pc.dim('$')} ${pc.cyan(`${pm} run db:migrate`)}`,
+        `  ${pc.dim('$')} ${pc.cyan(`${pm} run db:seed`)}`,
         `  ${pc.dim('$')} ${pc.cyan(`${pm} run dev`)}`,
         '',
         `  Admin:  ${pc.underline('http://localhost:3001/admin')}`,
         `  API:    ${pc.underline(apiUrl)}`,
         `  MCP:    ${pc.underline(`http://localhost:${opts.apiPort}/api/v1/mcp`)}`,
         '',
-        `  ${pc.dim('Tip: docker-compose.yml is available for production deployments.')}`,
-        `  Documentation: ${pc.underline('https://docs.plivra.dev')}`,
+        `  ${pc.dim('Tip: docker compose up -d --wait starts local database services.')}`,
+        `  Documentation: ${pc.underline('https://github.com/Khalil8451/Plivra#readme')}`,
         '',
       ].join('\n'),
     );
@@ -65,13 +66,14 @@ function printSuccess(opts: ProjectOptions): void {
         `  ${pc.dim('$')} cd ${opts.projectName}`,
         `  ${pc.dim('#')} ${pc.dim('.env is already created, with a generated JWT_SECRET — set your DB credentials')}`,
         `  ${pc.dim('$')} ${pc.cyan(`${pm} run db:migrate`)}`,
+        `  ${pc.dim('$')} ${pc.cyan(`${pm} run db:seed`)}`,
         `  ${pc.dim('$')} ${pc.cyan(`${pm} run dev`)}`,
         '',
         `  API:    ${pc.underline(apiUrl)}`,
         `  MCP:    ${pc.underline(`http://localhost:${opts.apiPort}/api/v1/mcp`)}`,
         '',
         `  ${pc.dim('Tip: Connect any frontend using @plivra-cms/sdk')}`,
-        `  Documentation: ${pc.underline('https://docs.plivra.dev')}`,
+        `  Documentation: ${pc.underline('https://github.com/Khalil8451/Plivra#readme')}`,
         '',
       ].join('\n'),
     );
@@ -89,11 +91,11 @@ async function checkDatabaseAndOfferDocker(_targetDir: string): Promise<void> {
   const dockerAvailable = await isDockerAvailable();
   if (dockerAvailable) {
     process.stdout.write(
-      `  ${pc.dim('Run')} ${pc.cyan('docker-compose up -d')} ${pc.dim('to start PostgreSQL and Redis.')}\n`,
+      `  ${pc.dim('Run')} ${pc.cyan('docker compose up -d --wait')} ${pc.dim('to start PostgreSQL and Redis.')}\n`,
     );
   } else {
     process.stdout.write(
-      `  ${pc.dim('Install PostgreSQL or use Docker: https://docs.plivra.dev/getting-started')}\n`,
+      `  ${pc.dim('Install PostgreSQL or use Docker: https://github.com/Khalil8451/Plivra#run-locally')}\n`,
     );
   }
 }

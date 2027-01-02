@@ -26,7 +26,7 @@ import type {
   ContentField,
   ContentFieldType,
   UpdateFieldBody,
-} from '@internal/client';
+} from '@plivra-cms/sdk';
 import { type ChangeEvent, type JSX, type ReactNode } from 'react';
 import { FieldTypeConfig } from './field-type-config';
 import { useFieldDrawer } from './use-field-drawer';

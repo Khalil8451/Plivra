@@ -1,7 +1,7 @@
 'use client';
 
 import { useApiClient, useSession } from '@/lib/session';
-import type { AuditLogEntry, AuditLogListParams, AuditLogMeta } from '@internal/client';
+import type { AuditLogEntry, AuditLogListParams, AuditLogMeta } from '@plivra-cms/sdk';
 import { useEffect, useState } from 'react';
 
 export interface UseAuditLogReturn {

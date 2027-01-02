@@ -1,5 +1,5 @@
 {
-  "name": "@plivra-cms/plivra-plugin-meilisearch",
+  "name": "@plivra-cms/plugin-meilisearch",
   "version": "0.1.0",
   "private": true,
   "type": "module",

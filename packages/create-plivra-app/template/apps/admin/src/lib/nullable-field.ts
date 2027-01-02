@@ -10,12 +10,12 @@ export function blankToNull(value: string | null | undefined): string | null {
 }
 
 /**
- * `blankToNull` for the SDK request bodies.
+ * `blankToNull` for the client request bodies.
  *
- * This used to carry a `as unknown as string` cast because the SDK typed these
- * fields as `string`. The SDK now declares the nullable ones as `string | null`,
+ * This used to carry a `as unknown as string` cast because the client typed these
+ * fields as `string`. The client now declares the nullable ones as `string | null`,
  * so the cast is gone and TypeScript checks these call sites for real: passing
- * `clearable(...)` to a field the SDK has NOT widened is now a compile error,
+ * `clearable(...)` to a field the client has NOT widened is now a compile error,
  * which is the correct signal — that field cannot be cleared over the API.
  */
 export const clearable = blankToNull;

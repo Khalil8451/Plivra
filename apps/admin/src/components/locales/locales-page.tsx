@@ -15,7 +15,7 @@ import {
   TableRow,
 } from '@/components/ui/table';
 import { Hint } from '@/components/ui/tooltip';
-import type { LocaleSummary } from '@internal/client';
+import type { LocaleSummary } from '@plivra-cms/sdk';
 import { Languages, Plus, Star, Trash2 } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { useState, type JSX } from 'react';

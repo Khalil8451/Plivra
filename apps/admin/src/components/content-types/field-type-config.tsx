@@ -10,7 +10,7 @@ import {
   SelectValue,
 } from '@/components/ui/select';
 import { Switch } from '@/components/ui/switch';
-import type { ContentFieldType } from '@internal/client';
+import type { ContentFieldType } from '@plivra-cms/sdk';
 import { useCallback, type ChangeEvent, type JSX, type ReactNode } from 'react';
 
 interface FieldConfigProps {

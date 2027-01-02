@@ -6,7 +6,7 @@ import type {
   EntryReviewStatus,
   EntryStatus,
   PlivraClient,
-} from '@internal/client';
+} from '@plivra-cms/sdk';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useToast } from '../ui/use-toast';
 import { buildSeoMetaBody } from './seo-meta-body';

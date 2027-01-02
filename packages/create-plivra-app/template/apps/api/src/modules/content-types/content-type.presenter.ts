@@ -2,7 +2,7 @@ import type { ContentField } from '@prisma/client';
 import type { ContentTypeWithCounts } from './content-types.repository';
 
 /**
- * The management contract the SDK and admin are written against: the stored row
+ * The management contract the client and admin are written against: the stored row
  * plus the relation counts. `fields` is kept so nothing that already reads the
  * Prisma shape loses data.
  */

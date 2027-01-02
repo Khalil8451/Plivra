@@ -1,5 +1,5 @@
 {
-  "name": "@plivra-cms/plivra-plugin-r2",
+  "name": "@plivra-cms/plugin-r2",
   "version": "0.1.0",
   "private": true,
   "main": "dist/index.js",

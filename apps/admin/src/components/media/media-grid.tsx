@@ -6,7 +6,7 @@ import { Checkbox } from '@/components/ui/checkbox';
 import { EmptyState } from '@/components/ui/empty-state';
 import { Skeleton } from '@/components/ui/skeleton';
 import { cn } from '@/lib/utils';
-import type { MediaFileSummary } from '@internal/client';
+import type { MediaFileSummary } from '@plivra-cms/sdk';
 import { FileImage, FileText, ImageOff, Video } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import Image from 'next/image';

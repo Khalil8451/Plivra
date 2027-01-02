@@ -7,7 +7,7 @@ import type {
 import type { EntryAuthor, EntryWithLocale } from './content.repository';
 
 /**
- * The management entry contract the SDK and admin are written against: the active
+ * The management entry contract the client and admin are written against: the active
  * locale flattened onto the row. `locales` is kept alongside it so a caller that
  * needs every translation does not have to make a second request.
  */

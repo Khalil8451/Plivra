@@ -6,7 +6,7 @@ import { API_URL } from '@/config/env';
 import { persistSignIn } from '@/lib/complete-sign-in';
 import { useSession } from '@/lib/session';
 import type { TokenPair } from '@/types';
-import type { LoginResult } from '@internal/client';
+import type { LoginResult } from '@plivra-cms/sdk';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { useEffect, useRef, useState, type JSX } from 'react';
 

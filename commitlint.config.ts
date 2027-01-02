@@ -43,7 +43,8 @@ const config: UserConfig = {
         // Apps/packages
         'admin',
         'api',
-        'client',
+        'sdk',
+        'cli',
         'docs',
         'ui',
         // Meta

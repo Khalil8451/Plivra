@@ -1,22 +1,4 @@
-export interface AuthUserSummary {
-  id: string;
-  email: string;
-  firstName: string | null;
-  lastName: string | null;
-  avatarUrl: string | null;
-  roles: string[];
-}
-export interface TokenPair {
-  accessToken: string;
-  refreshToken: string;
-  expiresIn: number;
-  user: AuthUserSummary;
-}
-export interface TwoFactorChallenge {
-  requiresTwoFactor: true;
-  challengeToken: string;
-}
-export type LoginResult = TokenPair | TwoFactorChallenge;
+export type { LoginResult, TokenPair, MfaChallenge as TwoFactorChallenge } from './types.js';
 export interface TwoFactorStatus {
   enabled: boolean;
   recoveryCodesRemaining: number;

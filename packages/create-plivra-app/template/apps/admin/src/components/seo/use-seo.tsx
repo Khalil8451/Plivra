@@ -22,7 +22,7 @@ export interface RedirectImportResult {
 
 /**
  * Subset of the SEO resource for the CSV import/export endpoints that are
- * being added to the API/SDK in parallel. Once the SDK exposes
+ * being added to the API/client in parallel. Once the client exposes
  * `importRedirects` / `exportRedirects` natively this assertion becomes a no-op.
  */
 interface RedirectCsvResource {

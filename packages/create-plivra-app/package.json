@@ -5,7 +5,7 @@
   "license": "MIT",
   "type": "module",
   "bin": {
-    "create-plivra-app": "./dist/index.js"
+    "create-plivra-app": "dist/index.js"
   },
   "main": "./dist/index.js",
   "files": [
@@ -46,8 +46,15 @@
   ],
   "repository": {
     "type": "git",
-    "url": "https://github.com/plivra-cms/plivra.git",
+    "url": "git+https://github.com/Khalil8451/Plivra.git",
     "directory": "packages/create-plivra-app"
   },
-  "homepage": "https://docs.plivra.dev"
+  "homepage": "https://github.com/Khalil8451/Plivra#readme",
+  "bugs": {
+    "url": "https://github.com/Khalil8451/Plivra/issues"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "author": "Mohamed Khalil Guesmi"
 }

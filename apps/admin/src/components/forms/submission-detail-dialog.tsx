@@ -10,7 +10,7 @@ import {
   DialogTitle,
 } from '@/components/ui/dialog';
 import { EmptyState } from '@/components/ui/empty-state';
-import type { FormSubmissionSummary } from '@internal/client';
+import type { FormSubmissionSummary } from '@plivra-cms/sdk';
 import { Inbox } from 'lucide-react';
 import { type useTranslations } from 'next-intl';
 import type { JSX } from 'react';

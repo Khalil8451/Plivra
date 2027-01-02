@@ -4,7 +4,7 @@ import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import { Card } from '@/components/ui/card';
 import { Skeleton } from '@/components/ui/skeleton';
 import { useApiClient, useSession } from '@/lib/session';
-import type { FormDetail } from '@internal/client';
+import type { FormDetail } from '@plivra-cms/sdk';
 import { useTranslations } from 'next-intl';
 import { useEffect, useState, type JSX } from 'react';
 import { SubmissionsPageClient } from './submissions-page';

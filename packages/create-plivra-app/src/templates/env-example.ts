@@ -9,7 +9,9 @@ export const ENV_EXAMPLE_TEMPLATE = `# =========================================
 # Server
 # ---------------------------------------------------------------------------
 NODE_ENV=development
-PORT=3000
+PORT={{apiPort}}
+PLIVRA_API_URL=http://127.0.0.1:{{apiPort}}
+PLIVRA_API_TOKEN=
 SITE_URL=http://localhost:{{apiPort}}
 PLIVRA_DEFAULT_LOCALE={{defaultLocale}}
 PLIVRA_INITIAL_LOCALES={{defaultLocale}}{{#each extraLocales}},{{this}}{{/each}}

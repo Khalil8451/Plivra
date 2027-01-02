@@ -517,7 +517,7 @@
     "createDialog": {
       "title": "إنشاء رمز API",
       "name": "اسم الرمز",
-      "namePlaceholder": "website-staging",
+      "namePlaceholder": "sdk-staging",
       "scope": "النطاق",
       "scopeReadOnly": "للقراءة فقط — طلبات GET فقط",
       "scopeFullAccess": "وصول كامل — جميع النقاط",
@@ -739,7 +739,7 @@
   "plugins": {
     "title": "الإضافات",
     "loading": "جارٍ تحميل الإضافات…",
-    "empty": "لم يتم إعداد أي إضافات محلية.",
+    "empty": "لا توجد إضافات مثبّتة. أضف إضافات إلى مجلد plugins/.",
     "status": {
       "enabled": "مفعّل",
       "disabled": "معطّل"

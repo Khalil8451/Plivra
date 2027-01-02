@@ -12,6 +12,7 @@
     "seed": "tsx scripts/seed-content-types.ts"
   },
   "dependencies": {
+    "@plivra-cms/sdk": "workspace:*",
     "next": "~16.4.6",
     "react": "^19.2.8",
     "react-dom": "^19.2.8",

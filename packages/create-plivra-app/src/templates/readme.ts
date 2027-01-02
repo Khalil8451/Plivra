@@ -1,6 +1,6 @@
 export const README_TEMPLATE = `# {{projectName}}
 
-> Powered by [Plivra CMS](https://plivra.dev) — Write once. Publish everywhere.
+> Powered by [Plivra CMS](https://github.com/Khalil8451/Plivra) — Write once. Publish everywhere.
 
 ## Quick Start
 
@@ -8,10 +8,11 @@ export const README_TEMPLATE = `# {{projectName}}
 # 1. Configure environment
 #    (create-plivra-app already wrote a .env with generated secrets — this is only
 #     needed if you cloned the project instead of scaffolding it)
-cp .env.example .env
+[ -f .env ] || cp .env.example .env
 # Edit .env — set DATABASE_URL, and replace every "replace_me..." placeholder
 
-# 2. Run database migrations
+# 2. Start local services and run database migrations
+docker compose up -d --wait
 {{packageManager}} run db:migrate
 
 # 3. Seed reference data (locales, roles, settings — no user accounts)
@@ -103,7 +104,7 @@ password untouched. Both variables are refused outright when
 │   ├── sdk/               # @plivra-cms/sdk — typed API client
 │   └── plugin-sdk/        # SDK for building Plivra plugins
 ├── plugins/               # Installed Plivra plugins
-├── docker-compose.yml     # Production Docker deployment (optional)
+├── docker-compose.yml     # Local PostgreSQL and Redis
 ├── .env.example
 └── .env                   # (gitignored)
 \`\`\`
@@ -129,16 +130,7 @@ Copy \`.env.example\` to \`.env\` and update:
 | \`CORS_ORIGINS\` | Comma-separated allowed origins. |
 | \`STORAGE_PROVIDER\` | \`local\` / \`s3\` / \`r2\`. |
 
-## Production with Docker
-
-Pre-built images are published to the GitHub Container Registry on every release.
-See \`docker-compose.yml\` for the full configuration.
-
-\`\`\`bash
-{{packageManager}} run docker:up
-\`\`\`
-
 ## Documentation
 
-Full documentation: **https://docs.plivra.dev**
+[Plivra CMS](https://github.com/Khalil8451/Plivra#readme)
 `;

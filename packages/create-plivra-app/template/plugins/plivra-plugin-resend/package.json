@@ -1,5 +1,5 @@
 {
-  "name": "@plivra-cms/plivra-plugin-resend",
+  "name": "@plivra-cms/plugin-resend",
   "version": "0.1.0",
   "private": true,
   "main": "dist/index.js",

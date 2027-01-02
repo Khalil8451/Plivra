@@ -1,5 +1,5 @@
 import { API_URL } from '@/config/env';
-import { PlivraClient } from '@internal/client';
+import { PlivraClient } from '@plivra-cms/sdk';
 
 /**
  * Creates a PlivraClient instance for browser usage.

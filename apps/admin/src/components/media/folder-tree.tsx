@@ -4,7 +4,7 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Separator } from '@/components/ui/separator';
 import { cn } from '@/lib/utils';
-import type { MediaFolder } from '@internal/client';
+import type { MediaFolder } from '@plivra-cms/sdk';
 import { ChevronDown, ChevronRight, Folder, FolderOpen, Plus } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { useState, type JSX } from 'react';

@@ -1,4 +1,4 @@
-# @plivra-cms/plivra-plugin-sentry
+# @plivra-cms/plugin-sentry
 
 Capture and report production errors to [Sentry](https://sentry.io).
 

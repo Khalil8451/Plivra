@@ -11,7 +11,7 @@ import {
   TableRow,
 } from '@/components/ui/table';
 import { Hint } from '@/components/ui/tooltip';
-import type { FormSubmissionSummary } from '@internal/client';
+import type { FormSubmissionSummary } from '@plivra-cms/sdk';
 import { ChevronLeft, ChevronRight, Eye, Mail, MailOpen, Trash2 } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import React, { type JSX } from 'react';

@@ -3,7 +3,7 @@ import localFont from 'next/font/local';
 /*
  * Fonts are self-hosted rather than pulled from Google Fonts at build time.
  * Three reasons, in order of importance:
- *   1. `next build` works with no network, which matters for CI and Docker.
+ *   1. `next build` works with no network, which matters for offline builds.
  *   2. No third-party request from an authenticated admin panel.
  *   3. The exact files are pinned in-repo, so type never shifts under us.
  *

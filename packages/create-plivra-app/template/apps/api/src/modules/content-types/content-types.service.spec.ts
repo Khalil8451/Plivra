@@ -200,7 +200,7 @@ describe('ContentTypesService localization flag (CON-11)', () => {
 });
 
 /**
- * CON-02. The SDK and the admin field builder have always called
+ * CON-02. The client and the admin field builder have always called
  * PATCH /content-types/:name/fields/reorder; there was no such route, so a drag
  * reverted as soon as the page reloaded.
  */

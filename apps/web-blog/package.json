@@ -13,6 +13,7 @@
     "test": "tsx --test test/client.test.mjs"
   },
   "dependencies": {
+    "@plivra-cms/sdk": "workspace:*",
     "next": "~16.4.6",
     "react": "^19.2.8",
     "react-dom": "^19.2.8"

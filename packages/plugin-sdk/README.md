@@ -2,10 +2,10 @@
 
 # @plivra-cms/plugin-sdk
 
-**Types and utilities for building [Plivra CMS](https://github.com/plivra-cms/plivra) plugins**
+**Types and utilities for building [Plivra CMS](https://github.com/Khalil8451/Plivra) plugins**
 
 [![npm version](https://img.shields.io/npm/v/@plivra-cms/plugin-sdk?color=blueviolet&style=flat-square)](https://www.npmjs.com/package/@plivra-cms/plugin-sdk)
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg?style=flat-square)](https://github.com/plivra-cms/plivra/blob/main/LICENSE)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg?style=flat-square)](https://github.com/Khalil8451/Plivra/blob/main/LICENSE)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.x-3178c6?style=flat-square&logo=typescript)](https://www.typescriptlang.org/)
 
 > Everything you need to build a type-safe Plivra CMS plugin — the `IPlivraPlugin` interface, lifecycle hooks, permission enums, and the `plivra-plugin.json` manifest schema.
@@ -125,10 +125,10 @@ const manifest = pluginManifestSchema.parse(JSON.parse(raw));
 
 ## Documentation
 
-Full plugin development guide at **[docs.plivra.dev](https://docs.plivra.dev)**
+Full plugin development guide at **[Plivra on GitHub](https://github.com/Khalil8451/Plivra#readme)**
 
 ---
 
 ## License
 
-MIT © [Plivra CMS](https://github.com/plivra-cms/plivra)
+MIT © [Plivra CMS](https://github.com/Khalil8451/Plivra)

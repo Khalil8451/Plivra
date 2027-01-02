@@ -47,7 +47,9 @@ const envSchema = z.object({
   // the opt-in phrase in weak-credential.util.ts counts; see it for why.
   SEED_DEV_ACCOUNTS: z.string().optional(),
 
-  // Optional credentials for local extensions that call the API.
+  // Loopback callback into this same API, used by the in-process first-party
+  // plugins (Meilisearch indexing, Stripe product sync) to read entries. Blank
+  // means "not configured"; those plugins then stay idle.
   PLIVRA_API_URL: z.union([z.string().url(), z.literal('')]).optional(),
   PLIVRA_API_TOKEN: z.string().optional(),
   PLIVRA_API_KEY: z.string().optional(),
@@ -152,31 +154,31 @@ const envSchema = z.object({
   SMTP_PASS: z.string().optional(),
   SMTP_FROM: z.string().default('noreply@plivra.io'),
 
-  // Resend (alternative email transport)
+  // Resend (alternative email transport — used by plivra-plugin-resend)
   RESEND_API_KEY: z.string().optional(),
   RESEND_FROM_EMAIL: z.string().optional(),
   RESEND_FROM_NAME: z.string().optional(),
 
-  // Meilisearch
+  // Meilisearch (used by plivra-plugin-meilisearch)
   MEILISEARCH_HOST: z.string().optional(),
   MEILISEARCH_MASTER_KEY: z.string().optional(),
   MEILISEARCH_INDEX_PREFIX: z.string().default('plivra_'),
   // 'false' disables the cross-type aggregate index the search endpoint reads.
   MEILISEARCH_AGGREGATE_INDEX: z.string().optional(),
 
-  // Cloudflare R2
+  // Cloudflare R2 (used by plivra-plugin-r2)
   R2_ACCOUNT_ID: z.string().optional(),
   R2_ACCESS_KEY_ID: z.string().optional(),
   R2_SECRET_ACCESS_KEY: z.string().optional(),
   R2_BUCKET_NAME: z.string().optional(),
   R2_PUBLIC_URL: z.string().optional(),
 
-  // Stripe
+  // Stripe (used by plivra-plugin-stripe)
   STRIPE_SECRET_KEY: z.string().optional(),
   STRIPE_WEBHOOK_SECRET: z.string().optional(),
   STRIPE_PRODUCT_TYPE_SLUG: z.string().default('product'),
 
-  // Sentry
+  // Sentry (used by plivra-plugin-sentry)
   SENTRY_DSN: z.string().optional(),
   SENTRY_ENVIRONMENT: z.string().optional(),
   SENTRY_TRACES_SAMPLE_RATE: z.coerce.number().min(0).max(1).default(0.1),

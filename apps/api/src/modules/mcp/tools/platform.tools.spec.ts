@@ -43,7 +43,7 @@ describe('McpPlatformTools', () => {
 
   describe('enable_plugin', () => {
     it('reports the current state and whether the call would change it', async () => {
-      const result = (await tools.enablePlugin({ name: 'fixture-plugin' }, AGENT, DRY)) as Record<
+      const result = (await tools.enablePlugin({ name: 'plivra-plugin-r2' }, AGENT, DRY)) as Record<
         string,
         unknown
       >;
@@ -56,7 +56,7 @@ describe('McpPlatformTools', () => {
     it('says the change would be a no-op when the plugin is already enabled', async () => {
       plugins.requireRegistered.mockResolvedValueOnce({ isActive: true, isSystemPlugin: false });
 
-      const result = (await tools.enablePlugin({ name: 'fixture-plugin' }, AGENT, DRY)) as Record<
+      const result = (await tools.enablePlugin({ name: 'plivra-plugin-r2' }, AGENT, DRY)) as Record<
         string,
         unknown
       >;
@@ -73,9 +73,9 @@ describe('McpPlatformTools', () => {
     });
 
     it('enables for real when not a dry run', async () => {
-      await tools.enablePlugin({ name: 'fixture-plugin' }, AGENT, WET);
+      await tools.enablePlugin({ name: 'plivra-plugin-r2' }, AGENT, WET);
 
-      expect(plugins.enable).toHaveBeenCalledWith('fixture-plugin');
+      expect(plugins.enable).toHaveBeenCalledWith('plivra-plugin-r2');
     });
   });
 
@@ -83,10 +83,11 @@ describe('McpPlatformTools', () => {
     it('warns that other replicas keep running the plugin until they restart', async () => {
       plugins.requireRegistered.mockResolvedValueOnce({ isActive: true, isSystemPlugin: false });
 
-      const result = (await tools.disablePlugin({ name: 'fixture-plugin' }, AGENT, DRY)) as Record<
-        string,
-        unknown
-      >;
+      const result = (await tools.disablePlugin(
+        { name: 'plivra-plugin-r2' },
+        AGENT,
+        DRY,
+      )) as Record<string, unknown>;
 
       expect(result['wouldChange']).toBe(true);
       expect(String(result['note'])).toMatch(/restart/i);

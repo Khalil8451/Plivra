@@ -1,7 +1,7 @@
 'use client';
 
 import { useApiClient } from '@/lib/session';
-import type { AgentTokenCreated, AgentTokenSummary, CreateAgentTokenBody } from '@internal/client';
+import type { AgentTokenCreated, AgentTokenSummary, CreateAgentTokenBody } from '@plivra-cms/sdk';
 import { useCallback, useEffect, useState } from 'react';
 
 export interface UseAgentTokensReturn {

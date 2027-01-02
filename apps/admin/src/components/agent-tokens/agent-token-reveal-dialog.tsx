@@ -10,7 +10,7 @@ import {
   DialogTitle,
 } from '@/components/ui/dialog';
 import { Hint } from '@/components/ui/tooltip';
-import type { AgentTokenCreated } from '@internal/client';
+import type { AgentTokenCreated } from '@plivra-cms/sdk';
 import { Check, Copy } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { useState, type JSX } from 'react';

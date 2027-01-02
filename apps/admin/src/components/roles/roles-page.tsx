@@ -15,7 +15,7 @@ import {
   TableRow,
 } from '@/components/ui/table';
 import { Hint } from '@/components/ui/tooltip';
-import type { RoleSummary } from '@internal/client';
+import type { RoleSummary } from '@plivra-cms/sdk';
 import { Plus, Shield, ShieldCheck, SlidersHorizontal, Trash2 } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { useState, type JSX } from 'react';

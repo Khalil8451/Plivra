@@ -3,7 +3,7 @@
 import { Card, CardContent } from '@/components/ui/card';
 import { Skeleton } from '@/components/ui/skeleton';
 import { useApiClient, useSession } from '@/lib/session';
-import type { MenuDetail } from '@internal/client';
+import type { MenuDetail } from '@plivra-cms/sdk';
 import { useTranslations } from 'next-intl';
 import { useEffect, useState, type JSX } from 'react';
 import { MenuBuilder } from './menu-builder';

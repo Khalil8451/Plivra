@@ -16,7 +16,7 @@ import {
 } from '@/components/ui/table';
 import { Hint } from '@/components/ui/tooltip';
 import { useApiClient, useSession } from '@/lib/session';
-import type { FormSummary } from '@internal/client';
+import type { FormSummary } from '@plivra-cms/sdk';
 import { FileText, Inbox, Pencil, Plus, Trash2 } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { useRouter } from 'next/navigation';

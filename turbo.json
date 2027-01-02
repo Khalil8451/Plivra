@@ -1,7 +1,6 @@
 {
   "$schema": "https://turbo.build/schema.json",
   "ui": "tui",
-  "globalDependencies": ["internal/client/**"],
   "tasks": {
     "build": {
       "dependsOn": ["^build"],

@@ -7,7 +7,7 @@ import type {
   CreateRoleBody,
   RoleDetail,
   RoleSummary,
-} from '@internal/client';
+} from '@plivra-cms/sdk';
 import { useTranslations } from 'next-intl';
 import { useCallback, useEffect, useState } from 'react';
 

@@ -102,7 +102,7 @@ export class SeoController {
   /**
    * JSON view of the same entries. The admin sitemap screen lists the URLs in a
    * table, and parsing the XML document in the browser just to render rows is
-   * needless work — the SDK is a JSON client.
+   * needless work — the client is a JSON client.
    */
   @Get('sitemap')
   @ApiBearerAuth()

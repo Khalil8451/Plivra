@@ -6,21 +6,23 @@ import {
   type OnApplicationBootstrap,
 } from '@nestjs/common';
 import { EventEmitter2 } from '@nestjs/event-emitter';
-import * as fs from 'fs';
-import * as path from 'path';
-import { pathToFileURL } from 'url';
 import {
   PluginHook,
   pluginManifestSchema,
   type IPlivraPlugin,
   type PlivraPluginContext,
   type PluginManifest,
-} from './contracts';
+} from '@plivra-cms/plugin-sdk';
+import * as fs from 'fs';
+import * as path from 'path';
+import { pathToFileURL } from 'url';
 import type { PluginRecord } from './dto/plugin.dto';
 import { PluginExtensionRegistry } from './plugin-extension.registry';
 import { PluginRepository } from './plugin.repository';
 
-// Operators can mount trusted extensions at PLUGINS_ROOT.
+// In source checkouts and production images the plugin catalogue lives below
+// the process working directory. PLUGINS_ROOT supports an explicit read-only
+// mount for operators shipping their own trusted plugins.
 const dynamicImport = new Function('specifier', 'return import(specifier)') as (
   specifier: string,
 ) => Promise<unknown>;
@@ -51,7 +53,11 @@ export class PluginLoaderService implements OnApplicationBootstrap {
   private readonly instances = new Map<string, IPlivraPlugin>();
   private readonly cleanups = new Map<string, Array<() => void | Promise<void>>>();
   private readonly pluginsRoot = path.resolve(
-    process.env['PLUGINS_ROOT'] ?? path.join(process.cwd(), 'plugins'),
+    process.env['PLUGINS_ROOT'] ??
+      (path.basename(process.cwd()) === 'api' &&
+      path.basename(path.dirname(process.cwd())) === 'apps'
+        ? '../../plugins'
+        : 'plugins'),
   );
 
   constructor(
@@ -66,7 +72,7 @@ export class PluginLoaderService implements OnApplicationBootstrap {
 
   async onApplicationBootstrap(): Promise<void> {
     if (!fs.existsSync(this.pluginsRoot)) {
-      this.logger.debug(`No local plugins configured at ${this.pluginsRoot}`);
+      this.logger.warn(`Plugin directory not found: ${this.pluginsRoot}`);
       return;
     }
     for (const plugin of this.discoverAll()) {

@@ -16,7 +16,7 @@ const PLIVRA_API_KEY = process.env.PLIVRA_API_KEY;
 export const PLIVRA_LOCALE = process.env.PLIVRA_LOCALE ?? 'en';
 
 /**
- * SDK client — kept available for authenticated/admin use. Public content is
+ * API client — kept available for authenticated/admin use. Public content is
  * read through the Delivery API helpers below.
  */
 export const plivra = new PlivraClient({
@@ -27,7 +27,6 @@ export const plivra = new PlivraClient({
 /* ── Public Delivery API ─────────────────────────────────────────────────
  * Frontends read PUBLISHED content from `/api/v1/delivery/*`. These endpoints
  * are public (no token required); an optional `X-Plivra-Key` may be sent.
- * See https://plivracms.com/docs/api-reference/delivery
  * ------------------------------------------------------------------------ */
 
 /** Envelope returned by list endpoints. */

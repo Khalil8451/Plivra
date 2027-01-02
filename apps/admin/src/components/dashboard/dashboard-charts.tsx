@@ -3,7 +3,7 @@
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { EmptyState } from '@/components/ui/empty-state';
 import { cn } from '@/lib/utils';
-import type { DashboardContentStats, DashboardSeoStats } from '@internal/client';
+import type { DashboardContentStats, DashboardSeoStats } from '@plivra-cms/sdk';
 import { BarChart3, PieChart } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import type { JSX } from 'react';

@@ -18,7 +18,7 @@ describe('blankToNull', () => {
 });
 
 describe('clearable', () => {
-  it('puts null in the body even though the SDK types the field as a string', () => {
+  it('puts null in the body even though the client types the field as a string', () => {
     const body = { notifyEmail: clearable('') };
 
     expect(body.notifyEmail).toBeNull();

@@ -9,7 +9,7 @@ import { PageHeader } from '@/components/ui/page-header';
 import { Switch } from '@/components/ui/switch';
 import { clearable } from '@/lib/nullable-field';
 import { useApiClient, useSession } from '@/lib/session';
-import type { FormDetail, FormFieldInput } from '@internal/client';
+import type { FormDetail, FormFieldInput } from '@plivra-cms/sdk';
 import { useTranslations } from 'next-intl';
 import { useRouter } from 'next/navigation';
 import { useCallback, useState, type JSX } from 'react';

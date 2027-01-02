@@ -6,7 +6,7 @@ import { EmptyState } from '@/components/ui/empty-state';
 import { PageHeader } from '@/components/ui/page-header';
 import { Skeleton } from '@/components/ui/skeleton';
 import { useApiResource } from '@/lib/use-api-resource';
-import type { ContentTypeSummary } from '@internal/client';
+import type { ContentTypeSummary } from '@plivra-cms/sdk';
 import { Database, FileText, Plus } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import Link from 'next/link';

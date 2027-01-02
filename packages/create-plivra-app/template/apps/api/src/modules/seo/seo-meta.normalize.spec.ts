@@ -2,7 +2,7 @@ import { blankTextToNull } from './seo-meta.normalize';
 
 describe('blankTextToNull (SEO-04: one representation for "cleared")', () => {
   it('stores a cleared title and description as null, not as an empty string', () => {
-    // R15's exact body: the only clear the old SDK type could express.
+    // R15's exact body: the only clear the old client type could express.
     const out = blankTextToNull({ metaTitle: '', metaDescription: '' });
 
     expect(out).toEqual({ metaTitle: null, metaDescription: null });

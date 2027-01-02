@@ -1,11 +1,7 @@
 'use client';
 
 import { useApiClient, useSession } from '@/lib/session';
-import type {
-  DashboardActivityEntry,
-  DashboardQueueHealth,
-  DashboardStats,
-} from '@internal/client';
+import type { DashboardActivityEntry, DashboardQueueHealth, DashboardStats } from '@plivra-cms/sdk';
 import { useEffect, useRef, useState } from 'react';
 
 export interface UseDashboardReturn {

@@ -1,5 +1,9 @@
 import { Injectable } from '@nestjs/common';
-import type { PluginEmailTransport, PluginErrorReporter, PluginStorageAdapter } from './contracts';
+import type {
+  PluginEmailTransport,
+  PluginErrorReporter,
+  PluginStorageAdapter,
+} from '@plivra-cms/plugin-sdk';
 
 interface Owned<T> {
   owner: string;

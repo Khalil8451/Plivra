@@ -129,11 +129,8 @@ test('docker-compose.yml contains postgres and redis services', async (t) => {
   const compose = await readFile(join(tmp, 'compose-test', 'docker-compose.yml'), 'utf-8');
   assert.ok(compose.includes('postgres'), 'docker-compose should include postgres service');
   assert.ok(compose.includes('redis'), 'docker-compose should include redis service');
-  // Production images reference (Docker workflow — not the primary dev path)
-  assert.ok(
-    compose.includes('plivra-api'),
-    'docker-compose should reference plivra-api image for production',
-  );
+  assert.ok(compose.includes('127.0.0.1:6379:6379'));
+  assert.ok(!compose.includes('ghcr.io/'));
 });
 
 test('.env.example contains required variables', async (t) => {
@@ -273,4 +270,34 @@ test('selected plugins, locales, and frontend starter change the generated sourc
   const env = await readFile(join(target, '.env.example'), 'utf8');
   assert.match(env, /^PLIVRA_DEFAULT_LOCALE=en$/m);
   assert.match(env, /^PLIVRA_INITIAL_LOCALES=en,fr,ja$/m);
+});
+
+test('headless projects resolve the root TypeScript config and use the public plugin SDK', async (t) => {
+  const tmp = await mkdtemp(join(tmpdir(), 'plivra-api-'));
+  t.after(async () => rm(tmp, { recursive: true, force: true }));
+  const { scaffoldProject } = await import(pathToFileURL(SCAFFOLD_MODULE).href);
+  await scaffoldProject(
+    {
+      projectName: 'headless',
+      packageManager: 'npm',
+      apiPort: 3100,
+      includeAdmin: false,
+      i18n: false,
+      defaultLocale: 'en',
+      extraLocales: [],
+      storageProvider: 'local',
+      plugins: ['stripe'],
+      frontendStarter: 'none',
+      deployTarget: 'none',
+    },
+    tmp,
+    { skipInstall: true },
+  );
+  const config = JSON.parse(await readFile(join(tmp, 'tsconfig.json'), 'utf8'));
+  const pkg = JSON.parse(await readFile(join(tmp, 'package.json'), 'utf8'));
+  assert.ok(await exists(join(tmp, config.extends)));
+  assert.ok(await exists(join(tmp, 'LICENSE')));
+  assert.match(pkg.dependencies['@plivra-cms/plugin-sdk'], /^\^\d/);
+  assert.match(pkg.scripts.build, /plivra-plugin-stripe/);
+  assert.match(await readFile(join(tmp, '.env'), 'utf8'), /^PORT=3100$/m);
 });

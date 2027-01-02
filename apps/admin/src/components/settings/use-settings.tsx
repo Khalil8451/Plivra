@@ -1,7 +1,7 @@
 'use client';
 
 import { useApiClient } from '@/lib/session';
-import type { GlobalSetting } from '@internal/client';
+import type { GlobalSetting } from '@plivra-cms/sdk';
 import { useCallback, useEffect, useState } from 'react';
 
 export interface UseSettingsReturn {

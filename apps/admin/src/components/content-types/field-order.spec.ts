@@ -1,5 +1,5 @@
 import { describe, expect, it } from '@/test/jest-globals';
-import type { ContentField } from '@internal/client';
+import type { ContentField } from '@plivra-cms/sdk';
 import { reorderFieldsForDrag, sortFieldsByPosition } from './field-order';
 
 function field(name: string, position: number): ContentField {
