@@ -9,7 +9,7 @@
   },
   "dependencies": {
     "@plivra-cms/plugin-sdk": "workspace:*",
-    "@sentry/node": "^10.70.0"
+    "@sentry/node": "^10.78.3"
   },
   "devDependencies": {
     "@types/node": "^26.2.0",
