@@ -8,7 +8,7 @@ import { Skeleton } from '@/components/ui/skeleton';
 import { useToast } from '@/components/ui/use-toast';
 import { useApiClient } from '@/lib/session';
 import { useApiResource } from '@/lib/use-api-resource';
-import type { ImportContentBody, ImportWordPressBody } from '@internal/client';
+import type { ImportContentBody, ImportWordPressBody } from '@plivra-cms/sdk';
 import { Download, FileText, Plus, Upload } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import Link from 'next/link';

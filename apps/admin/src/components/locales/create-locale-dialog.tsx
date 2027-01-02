@@ -17,7 +17,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@/components/ui/select';
-import type { CreateLocaleBody, TextDirection } from '@internal/client';
+import type { CreateLocaleBody, TextDirection } from '@plivra-cms/sdk';
 import { useTranslations } from 'next-intl';
 import { useState, type JSX } from 'react';
 

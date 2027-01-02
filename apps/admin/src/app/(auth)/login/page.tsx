@@ -12,7 +12,7 @@ import { createApiClient } from '@/lib/api';
 import { persistSignIn } from '@/lib/complete-sign-in';
 import { useSession } from '@/lib/session';
 import type { TokenPair } from '@/types';
-import type { AuthProviders } from '@internal/client';
+import type { AuthProviders } from '@plivra-cms/sdk';
 import { useTranslations } from 'next-intl';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';

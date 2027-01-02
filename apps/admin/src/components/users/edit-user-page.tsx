@@ -12,7 +12,7 @@ import { Skeleton } from '@/components/ui/skeleton';
 import { Switch } from '@/components/ui/switch';
 import { clearable } from '@/lib/nullable-field';
 import { useApiClient, useSession } from '@/lib/session';
-import type { RoleSummary, UpdateUserBody, UserSummary } from '@internal/client';
+import type { RoleSummary, UpdateUserBody, UserSummary } from '@plivra-cms/sdk';
 import { ArrowLeft } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import Link from 'next/link';

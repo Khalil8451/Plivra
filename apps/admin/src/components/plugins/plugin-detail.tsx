@@ -15,9 +15,26 @@ import { EmptyState } from '@/components/ui/empty-state';
 import { Skeleton } from '@/components/ui/skeleton';
 import { useApiClient, useSession } from '@/lib/session';
 import { cn } from '@/lib/utils';
-import type { PluginRecord } from '@internal/client';
-import { CheckCircle, Puzzle, XCircle } from 'lucide-react';
+import type { PluginRecord } from '@plivra-cms/sdk';
+import {
+  CheckCircle,
+  Cloud,
+  CreditCard,
+  Mail,
+  Puzzle,
+  Search,
+  ShieldAlert,
+  XCircle,
+} from 'lucide-react';
 import { useCallback, useEffect, useState, type JSX } from 'react';
+
+const PLUGIN_ICONS: Record<string, JSX.Element> = {
+  'plivra-plugin-meilisearch': <Search className="size-5" />,
+  'plivra-plugin-stripe': <CreditCard className="size-5" />,
+  'plivra-plugin-resend': <Mail className="size-5" />,
+  'plivra-plugin-r2': <Cloud className="size-5" />,
+  'plivra-plugin-sentry': <ShieldAlert className="size-5" />,
+};
 
 interface PluginConfig {
   provider?: string;
@@ -236,7 +253,7 @@ export function PluginDetailClient({ pluginId }: PluginDetailClientProps): JSX.E
   }
 
   const envVars = plugin.env;
-  const icon = <Puzzle className="size-5" />;
+  const icon = PLUGIN_ICONS[pluginId] ?? <Puzzle className="size-5" />;
 
   return (
     <div className="max-w-3xl space-y-6">

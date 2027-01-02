@@ -12,7 +12,7 @@ import {
   TableRow,
 } from '@/components/ui/table';
 import { cn } from '@/lib/utils';
-import type { DashboardQueueHealth } from '@internal/client';
+import type { DashboardQueueHealth } from '@plivra-cms/sdk';
 import { useTranslations } from 'next-intl';
 import Link from 'next/link';
 import type { JSX } from 'react';

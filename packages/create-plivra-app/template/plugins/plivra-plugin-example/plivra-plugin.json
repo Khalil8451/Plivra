@@ -1,0 +1,10 @@
+{
+  "name": "plivra-plugin-example",
+  "version": "1.0.0",
+  "displayName": "Example Plugin",
+  "description": "Demonstrates the Plivra plugin system with content hooks.",
+  "permissions": ["content:read"],
+  "hooks": ["content.created"],
+  "adminPages": [],
+  "env": []
+}

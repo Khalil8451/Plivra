@@ -1,0 +1,133 @@
+import { existsSync } from 'fs';
+import { resolve } from 'path';
+import pc from 'picocolors';
+import { checkNodeVersion, isDockerAvailable, isPostgresReachable } from './checks.js';
+import { getDefaultOptions, runInteractivePrompts } from './prompts.js';
+import { scaffoldProject } from './scaffold.js';
+import type { ProjectOptions } from './types.js';
+
+checkNodeVersion();
+
+function resolveOptions(args: string[]): ProjectOptions | null {
+  const skipInteractive = args.includes('--skip-interactive');
+  const projectNameArg = args.find((a) => !a.startsWith('-'));
+
+  if (skipInteractive && !projectNameArg) {
+    process.stderr.write('✖ Project name is required with --skip-interactive\n');
+    process.stderr.write('  Usage: create-plivra-app <project-name> --skip-interactive\n');
+    process.exit(1);
+  }
+
+  if (skipInteractive) {
+    process.stdout.write(
+      pc.cyan('\n  Creating ') +
+        pc.bold(projectNameArg as string) +
+        pc.cyan(' with default settings...\n\n'),
+    );
+    return getDefaultOptions(projectNameArg as string);
+  }
+
+  return null;
+}
+
+function printSuccess(opts: ProjectOptions): void {
+  const pm = opts.packageManager;
+  const apiUrl = `http://localhost:${opts.apiPort}/api/v1`;
+
+  if (opts.includeAdmin) {
+    process.stdout.write(
+      [
+        '',
+        `${pc.green('✓ Done!')} Project created in ${pc.bold(`./${opts.projectName}`)}`,
+        '',
+        `  ${pc.bold('Next steps:')}`,
+        `  ${pc.dim('$')} cd ${opts.projectName}`,
+        `  ${pc.dim('#')} ${pc.dim('.env is already created, with a generated JWT_SECRET — set your DB credentials')}`,
+        `  ${pc.dim('$')} ${pc.cyan(`${pm} run db:migrate`)}`,
+        `  ${pc.dim('$')} ${pc.cyan(`${pm} run db:seed`)}`,
+        `  ${pc.dim('$')} ${pc.cyan(`${pm} run dev`)}`,
+        '',
+        `  Admin:  ${pc.underline('http://localhost:3001/admin')}`,
+        `  API:    ${pc.underline(apiUrl)}`,
+        `  MCP:    ${pc.underline(`http://localhost:${opts.apiPort}/api/v1/mcp`)}`,
+        '',
+        `  ${pc.dim('Tip: docker compose up -d --wait starts local database services.')}`,
+        `  Documentation: ${pc.underline('https://github.com/Khalil8451/Plivra#readme')}`,
+        '',
+      ].join('\n'),
+    );
+  } else {
+    process.stdout.write(
+      [
+        '',
+        `${pc.green('✓ Done!')} Project created in ${pc.bold(`./${opts.projectName}`)}`,
+        '',
+        `  ${pc.bold('Next steps:')}`,
+        `  ${pc.dim('$')} cd ${opts.projectName}`,
+        `  ${pc.dim('#')} ${pc.dim('.env is already created, with a generated JWT_SECRET — set your DB credentials')}`,
+        `  ${pc.dim('$')} ${pc.cyan(`${pm} run db:migrate`)}`,
+        `  ${pc.dim('$')} ${pc.cyan(`${pm} run db:seed`)}`,
+        `  ${pc.dim('$')} ${pc.cyan(`${pm} run dev`)}`,
+        '',
+        `  API:    ${pc.underline(apiUrl)}`,
+        `  MCP:    ${pc.underline(`http://localhost:${opts.apiPort}/api/v1/mcp`)}`,
+        '',
+        `  ${pc.dim('Tip: Connect any frontend using @plivra-cms/sdk')}`,
+        `  Documentation: ${pc.underline('https://github.com/Khalil8451/Plivra#readme')}`,
+        '',
+      ].join('\n'),
+    );
+  }
+}
+
+async function checkDatabaseAndOfferDocker(_targetDir: string): Promise<void> {
+  const defaultDbUrl = 'postgresql://plivra:plivra_secret@localhost:5432/plivra_db';
+  const dbReachable = await isPostgresReachable(defaultDbUrl);
+
+  if (dbReachable) return;
+
+  process.stdout.write(`\n  ${pc.yellow('!')} PostgreSQL is not reachable at localhost:5432.\n`);
+
+  const dockerAvailable = await isDockerAvailable();
+  if (dockerAvailable) {
+    process.stdout.write(
+      `  ${pc.dim('Run')} ${pc.cyan('docker compose up -d --wait')} ${pc.dim('to start PostgreSQL and Redis.')}\n`,
+    );
+  } else {
+    process.stdout.write(
+      `  ${pc.dim('Install PostgreSQL or use Docker: https://github.com/Khalil8451/Plivra#run-locally')}\n`,
+    );
+  }
+}
+
+async function main(): Promise<void> {
+  const args = process.argv.slice(2);
+  const projectNameArg = args.find((a) => !a.startsWith('-'));
+  const skipInstall = args.includes('--skip-install');
+
+  const options = resolveOptions(args) ?? (await runInteractivePrompts(projectNameArg));
+  const targetDir = resolve(process.cwd(), options.projectName);
+
+  if (existsSync(targetDir)) {
+    process.stderr.write(
+      `\n✖ Directory ${pc.bold(options.projectName)} already exists.\n` +
+        `  Choose a different project name or remove the existing directory.\n\n`,
+    );
+    process.exit(1);
+  }
+
+  process.stdout.write(`\n  ${pc.dim('◇')} Scaffolding project files...\n`);
+  await scaffoldProject(options, targetDir, { skipInstall });
+
+  if (!skipInstall) {
+    await checkDatabaseAndOfferDocker(targetDir);
+  }
+
+  printSuccess(options);
+}
+
+main().catch((err: unknown) => {
+  const message = err instanceof Error ? err.message : String(err);
+  process.stderr.write(`\n${pc.red('✖ Error:')} ${message}\n\n`);
+  process.exit(1);
+});

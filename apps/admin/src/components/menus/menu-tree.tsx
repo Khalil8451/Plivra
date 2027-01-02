@@ -13,7 +13,7 @@ import {
 } from '@/components/ui/select';
 import { clearable } from '@/lib/nullable-field';
 import { cn } from '@/lib/utils';
-import type { CreateMenuItemBody, MenuItemSummary, UpdateMenuItemBody } from '@internal/client';
+import type { CreateMenuItemBody, MenuItemSummary, UpdateMenuItemBody } from '@plivra-cms/sdk';
 import { Link2 } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { useState, type JSX } from 'react';

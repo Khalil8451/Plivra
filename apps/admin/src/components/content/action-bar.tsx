@@ -3,7 +3,7 @@
 import { Button } from '@/components/ui/button';
 import { Separator } from '@/components/ui/separator';
 import { Hint } from '@/components/ui/tooltip';
-import type { EntryReviewStatus, EntryStatus } from '@internal/client';
+import type { EntryReviewStatus, EntryStatus } from '@plivra-cms/sdk';
 import {
   Archive,
   CalendarClock,

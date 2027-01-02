@@ -4,6 +4,7 @@ WORKDIR /app
 RUN corepack enable && corepack prepare pnpm@9 --activate
 COPY package.json pnpm-workspace.yaml pnpm-lock.yaml ./
 COPY apps/admin/package.json ./apps/admin/
+COPY packages/ ./packages/
 RUN pnpm install --frozen-lockfile --filter @plivra-cms/admin...
 
 # ── Stage 2: build ─────────────────────────────────────────────────────────────
@@ -13,7 +14,8 @@ ARG NEXT_PUBLIC_ADMIN_BASE_PATH=/admin
 ENV NEXT_PUBLIC_API_URL=$NEXT_PUBLIC_API_URL
 ENV NEXT_PUBLIC_ADMIN_BASE_PATH=$NEXT_PUBLIC_ADMIN_BASE_PATH
 COPY . .
-RUN pnpm --filter @plivra-cms/admin run build && \
+RUN pnpm --filter @plivra-cms/sdk run build && \
+    pnpm --filter @plivra-cms/admin run build && \
     mkdir -p /app/apps/admin/public
 
 # ── Stage 3: production image ──────────────────────────────────────────────────

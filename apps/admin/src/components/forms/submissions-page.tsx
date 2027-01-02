@@ -7,7 +7,7 @@ import { EmptyState } from '@/components/ui/empty-state';
 import { PageHeader } from '@/components/ui/page-header';
 import { Skeleton } from '@/components/ui/skeleton';
 import { useApiClient, useSession } from '@/lib/session';
-import type { FormSubmissionSummary } from '@internal/client';
+import type { FormSubmissionSummary } from '@plivra-cms/sdk';
 import { ArrowLeft, Download, Inbox } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { useRouter } from 'next/navigation';

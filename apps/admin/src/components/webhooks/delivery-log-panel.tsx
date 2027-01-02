@@ -16,7 +16,7 @@ import {
 } from '@/components/ui/table';
 import { Hint } from '@/components/ui/tooltip';
 import { cn } from '@/lib/utils';
-import type { WebhookDeliverySummary, WebhookSummary } from '@internal/client';
+import type { WebhookDeliverySummary, WebhookSummary } from '@plivra-cms/sdk';
 import { Inbox, RotateCcw, X } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { useEffect, useState, type JSX } from 'react';

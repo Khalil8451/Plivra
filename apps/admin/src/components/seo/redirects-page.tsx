@@ -15,7 +15,7 @@ import {
   TableRow,
 } from '@/components/ui/table';
 import { Hint } from '@/components/ui/tooltip';
-import type { CreateRedirectBody, Redirect, RedirectType } from '@internal/client';
+import type { CreateRedirectBody, Redirect, RedirectType } from '@plivra-cms/sdk';
 import { Download, Plus, Signpost, Trash2, Upload } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { useState, type ChangeEvent, type JSX, type RefObject } from 'react';

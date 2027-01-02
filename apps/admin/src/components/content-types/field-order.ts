@@ -1,4 +1,4 @@
-import type { ContentField } from '@internal/client';
+import type { ContentField } from '@plivra-cms/sdk';
 
 /** The list renders in `position` order, which is what the API stores. */
 export function sortFieldsByPosition(fields: readonly ContentField[]): ContentField[] {

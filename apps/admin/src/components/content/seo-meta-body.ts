@@ -1,5 +1,5 @@
 import { clearable } from '@/lib/nullable-field';
-import type { UpsertSeoMetaBody } from '@internal/client';
+import type { UpsertSeoMetaBody } from '@plivra-cms/sdk';
 
 /**
  * Turns the editor's SEO panel — plain strings, where "cleared" is '' — into the

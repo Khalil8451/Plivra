@@ -6,7 +6,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { Label } from '@/components/ui/label';
 import { PageHeader } from '@/components/ui/page-header';
 import { cn } from '@/lib/utils';
-import type { ContentEntryDetail, ContentTypeDetail, PlivraApiError } from '@internal/client';
+import type { ContentEntryDetail, ContentTypeDetail, PlivraApiError } from '@plivra-cms/sdk';
 import { useTranslations } from 'next-intl';
 import { useRouter } from 'next/navigation';
 import { useState, type JSX } from 'react';

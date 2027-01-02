@@ -12,12 +12,16 @@ COPY apps/api/package.json ./apps/api/
 # prisma config to exist before `pnpm install` fires it.
 COPY apps/api/prisma.config.ts ./apps/api/
 COPY apps/api/prisma/ ./apps/api/prisma/
-RUN pnpm install --frozen-lockfile --filter @plivra-cms/api...
+COPY packages/ ./packages/
+COPY plugins/ ./plugins/
+RUN pnpm install --frozen-lockfile --filter @plivra-cms/api... --filter './plugins/**'
 
-# ── Stage 2: generate Prisma client, build the API ───────────
+# ── Stage 2: build plugin-sdk, generate Prisma client, build the API ───────────
 FROM deps AS builder
 COPY . .
-RUN pnpm --filter @plivra-cms/api run prisma:generate \
+RUN pnpm --filter @plivra-cms/plugin-sdk run build \
+ && pnpm -r --filter './plugins/**' run build \
+ && pnpm --filter @plivra-cms/api run prisma:generate \
  && pnpm --filter @plivra-cms/api run build
 
 # ── Stage 3: prune to a prod-only deploy bundle, then regenerate the client ─────
@@ -40,5 +44,6 @@ ENV NODE_ENV=production
 # to guarantee the compiled output is present.
 COPY --from=deployer /deploy .
 COPY --from=builder /app/apps/api/dist ./dist
+COPY --from=builder /app/plugins ./plugins
 EXPOSE 3000
 CMD ["sh", "-c", "node_modules/.bin/prisma migrate deploy && node dist/main.js"]

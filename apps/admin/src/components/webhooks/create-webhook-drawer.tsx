@@ -13,7 +13,7 @@ import {
   SheetHeader,
   SheetTitle,
 } from '@/components/ui/sheet';
-import type { CreateWebhookBody } from '@internal/client';
+import type { CreateWebhookBody } from '@plivra-cms/sdk';
 import { Link2 } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { useState, type JSX } from 'react';

@@ -6,7 +6,7 @@ import type {
   MediaFileSummary,
   MediaFolder,
   MediaListParams,
-} from '@internal/client';
+} from '@plivra-cms/sdk';
 import { useCallback, useEffect, useState } from 'react';
 
 export interface UseMediaLibraryReturn {

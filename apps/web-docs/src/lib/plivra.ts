@@ -1,4 +1,4 @@
-import { PlivraClient } from '@internal/client';
+import { PlivraClient } from '@plivra-cms/sdk';
 
 /**
  * Base URL of the Plivra API (NestJS).

@@ -12,8 +12,9 @@
     "plugins": [{ "name": "next" }],
     "baseUrl": ".",
     "paths": {
-      "@internal/client": ["../../internal/client/index"],
-      "@/*": ["./src/*"]
+      "@/*": ["./src/*"],
+      "@plivra-cms/sdk": ["../../packages/sdk/dist/index"],
+      "@plivra-cms/*": ["../../packages/*/src"]
     }
   },
   "include": ["next-env.d.ts", "**/*.ts", "**/*.tsx", ".next/types/**/*.ts"],

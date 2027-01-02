@@ -101,4 +101,4 @@ export type {
   UpsertSeoMetaBody,
   UserListParams,
   UserSummary,
-} from '@internal/client';
+} from '@plivra-cms/sdk';

@@ -1,7 +1,7 @@
 'use client';
 
 import { useApiClient, useSession } from '@/lib/session';
-import type { CreateMenuItemBody, MenuItemSummary, UpdateMenuItemBody } from '@internal/client';
+import type { CreateMenuItemBody, MenuItemSummary, UpdateMenuItemBody } from '@plivra-cms/sdk';
 import { useCallback, useState } from 'react';
 
 interface UseMenuItemsResult {

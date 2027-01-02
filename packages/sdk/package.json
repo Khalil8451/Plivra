@@ -1,0 +1,54 @@
+{
+  "name": "@plivra-cms/sdk",
+  "version": "0.3.2",
+  "description": "Official TypeScript SDK for the Plivra CMS API",
+  "license": "MIT",
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    }
+  },
+  "scripts": {
+    "build": "tsup",
+    "dev": "tsup --watch",
+    "test": "pnpm run build && node --test test/*.test.mjs",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "tsup": "^8.0.0",
+    "typescript": "^5.7.0"
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "keywords": [
+    "plivra",
+    "cms",
+    "sdk",
+    "typescript",
+    "headless-cms"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Khalil8451/Plivra.git",
+    "directory": "packages/sdk"
+  },
+  "homepage": "https://github.com/Khalil8451/Plivra#readme",
+  "engines": {
+    "node": ">=18"
+  },
+  "bugs": {
+    "url": "https://github.com/Khalil8451/Plivra/issues"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "author": "Mohamed Khalil Guesmi"
+}

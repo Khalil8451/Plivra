@@ -2,7 +2,7 @@
 
 import { useToast } from '@/components/ui/use-toast';
 import { useApiClient } from '@/lib/session';
-import type { ApiTokenCreated, ApiTokenSummary, CreateApiTokenBody } from '@internal/client';
+import type { ApiTokenCreated, ApiTokenSummary, CreateApiTokenBody } from '@plivra-cms/sdk';
 import { useTranslations } from 'next-intl';
 import { useCallback, useEffect, useState } from 'react';
 

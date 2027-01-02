@@ -15,7 +15,7 @@ import {
   TableRow,
 } from '@/components/ui/table';
 import { useApiResource } from '@/lib/use-api-resource';
-import type { ContentTypeSummary } from '@internal/client';
+import type { ContentTypeSummary } from '@plivra-cms/sdk';
 import { Database, Plus } from 'lucide-react';
 import Link from 'next/link';
 import type { JSX } from 'react';

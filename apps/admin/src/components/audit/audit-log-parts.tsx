@@ -15,7 +15,7 @@ import {
   TableHeader,
   TableRow,
 } from '@/components/ui/table';
-import type { AuditLogEntry, AuditLogMeta } from '@internal/client';
+import type { AuditLogEntry, AuditLogMeta } from '@plivra-cms/sdk';
 import { Bot, ChevronLeft, ChevronRight, ScrollText, Search, X } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { type ChangeEvent, type JSX } from 'react';

@@ -1,0 +1,19 @@
+{
+  "name": "@plivra-cms/plugin-meilisearch",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "main": "dist/index.js",
+  "scripts": {
+    "build": "tsc",
+    "test": "tsc -p tsconfig.spec.json && node --test dist/spec/*.spec.js"
+  },
+  "dependencies": {
+    "@plivra-cms/plugin-sdk": "workspace:*",
+    "meilisearch": "^0.60.0"
+  },
+  "devDependencies": {
+    "@types/node": "^26.2.0",
+    "typescript": "^5.5.0"
+  }
+}

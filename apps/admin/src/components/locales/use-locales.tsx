@@ -1,7 +1,7 @@
 'use client';
 
 import { useApiClient } from '@/lib/session';
-import type { CreateLocaleBody, LocaleSummary, UpdateLocaleBody } from '@internal/client';
+import type { CreateLocaleBody, LocaleSummary, UpdateLocaleBody } from '@plivra-cms/sdk';
 import { useCallback, useEffect, useState } from 'react';
 
 export interface UseLocalesReturn {

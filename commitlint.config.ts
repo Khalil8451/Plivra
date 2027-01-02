@@ -6,7 +6,19 @@ const config: UserConfig = {
     'type-enum': [
       2,
       'always',
-      ['feat', 'fix', 'docs', 'style', 'refactor', 'perf', 'test', 'build', 'chore', 'revert'],
+      [
+        'feat',
+        'fix',
+        'docs',
+        'style',
+        'refactor',
+        'perf',
+        'test',
+        'build',
+        'ci',
+        'chore',
+        'revert',
+      ],
     ],
     'scope-enum': [
       2,
@@ -31,12 +43,14 @@ const config: UserConfig = {
         // Apps/packages
         'admin',
         'api',
-        'client',
+        'sdk',
+        'cli',
         'docs',
         'ui',
         // Meta
         'deps',
         'config',
+        'ci',
       ],
     ],
     'subject-case': [2, 'always', 'lower-case'],

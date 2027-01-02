@@ -15,12 +15,21 @@ import { PageHeader } from '@/components/ui/page-header';
 import { Skeleton } from '@/components/ui/skeleton';
 import { useApiClient, useSession } from '@/lib/session';
 import { cn } from '@/lib/utils';
-import type { PluginRecord } from '@internal/client';
-import { Puzzle } from 'lucide-react';
+import type { PluginRecord } from '@plivra-cms/sdk';
+import { Cloud, CreditCard, Mail, Puzzle, Search, ShieldAlert } from 'lucide-react';
 import type { Route } from 'next';
 import { useTranslations } from 'next-intl';
 import Link from 'next/link';
-import { useCallback, useEffect, useState, type JSX } from 'react';
+import { useCallback, useEffect, useState, type ComponentType, type JSX } from 'react';
+
+/** One icon per known plugin so the grid can be scanned by shape, not just by name. */
+const PLUGIN_ICONS: Record<string, ComponentType<{ className?: string }>> = {
+  'plivra-plugin-meilisearch': Search,
+  'plivra-plugin-stripe': CreditCard,
+  'plivra-plugin-resend': Mail,
+  'plivra-plugin-r2': Cloud,
+  'plivra-plugin-sentry': ShieldAlert,
+};
 
 /** Shared so the skeleton and the real grid keep exactly the same rhythm. */
 const GRID_CLASSES = 'grid gap-4 sm:grid-cols-2 xl:grid-cols-3';
@@ -46,7 +55,7 @@ interface PluginCardProps {
 
 function PluginCard({ plugin, busy, onToggle }: PluginCardProps): JSX.Element {
   const t = useTranslations('plugins');
-  const Icon = Puzzle;
+  const Icon = PLUGIN_ICONS[plugin.name] ?? Puzzle;
 
   return (
     <Card className="flex flex-col">

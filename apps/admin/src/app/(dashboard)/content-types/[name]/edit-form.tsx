@@ -19,7 +19,7 @@ import { Switch } from '@/components/ui/switch';
 import { Textarea } from '@/components/ui/textarea';
 import { clearable } from '@/lib/nullable-field';
 import { useApiClient, useSession } from '@/lib/session';
-import type { ContentTypeDetail, PlivraClient } from '@internal/client';
+import type { ContentTypeDetail, PlivraClient } from '@plivra-cms/sdk';
 import { Lock, Trash2 } from 'lucide-react';
 import { useCallback, useState, type ChangeEvent, type FormEvent, type JSX } from 'react';
 

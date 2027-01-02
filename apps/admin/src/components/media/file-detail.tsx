@@ -12,7 +12,7 @@ import {
 } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
-import type { MediaFileDetail } from '@internal/client';
+import type { MediaFileDetail } from '@plivra-cms/sdk';
 import { Copy, FileText, Trash2, X } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import Image from 'next/image';

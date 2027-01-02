@@ -15,7 +15,7 @@ import {
   TableRow,
 } from '@/components/ui/table';
 import { Hint } from '@/components/ui/tooltip';
-import type { WebhookSummary } from '@internal/client';
+import type { WebhookSummary } from '@plivra-cms/sdk';
 import { FlaskConical, List, Plus, Trash2, Webhook } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { useState, type JSX } from 'react';

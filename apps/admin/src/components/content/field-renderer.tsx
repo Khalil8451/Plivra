@@ -11,7 +11,7 @@ import {
 import { Switch } from '@/components/ui/switch';
 import { Textarea } from '@/components/ui/textarea';
 import { cn } from '@/lib/utils';
-import type { ContentField } from '@internal/client';
+import type { ContentField } from '@plivra-cms/sdk';
 import type { JSONContent } from '@tiptap/react';
 import type { JSX } from 'react';
 import { RichTextEditor } from './rich-text-editor';

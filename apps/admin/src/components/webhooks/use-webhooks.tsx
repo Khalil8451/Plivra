@@ -7,7 +7,7 @@ import type {
   WebhookCreated,
   WebhookDeliverySummary,
   WebhookSummary,
-} from '@internal/client';
+} from '@plivra-cms/sdk';
 import { useCallback, useEffect, useState } from 'react';
 
 export interface UseWebhooksReturn {

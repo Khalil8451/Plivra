@@ -8,7 +8,7 @@ import { EmptyState } from '@/components/ui/empty-state';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { PageHeader } from '@/components/ui/page-header';
-import type { CreateMenuItemBody, MenuDetail, MenuItemSummary } from '@internal/client';
+import type { CreateMenuItemBody, MenuDetail, MenuItemSummary } from '@plivra-cms/sdk';
 import { ListTree, Plus } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { useRouter } from 'next/navigation';

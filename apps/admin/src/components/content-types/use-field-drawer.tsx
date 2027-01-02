@@ -3,7 +3,7 @@ import type {
   ContentField,
   ContentFieldType,
   UpdateFieldBody,
-} from '@internal/client';
+} from '@plivra-cms/sdk';
 import { useCallback, useEffect, useState, type ChangeEvent } from 'react';
 
 interface UseFieldDrawerParams {

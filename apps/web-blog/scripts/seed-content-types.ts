@@ -4,7 +4,7 @@
  * Usage:
  *   PLIVRA_API_URL=http://localhost:3000 PLIVRA_ADMIN_TOKEN=your-token pnpm seed
  */
-import { PlivraClient, type AddFieldBody } from '@internal/client';
+import { PlivraClient, type AddFieldBody } from '@plivra-cms/sdk';
 
 const apiUrl = process.env.PLIVRA_API_URL ?? '';
 const adminToken = process.env.PLIVRA_ADMIN_TOKEN ?? '';

@@ -2,7 +2,7 @@
 
 import { Button } from '@/components/ui/button';
 import { PageHeader } from '@/components/ui/page-header';
-import type { AuditLogEntry, AuditLogListParams } from '@internal/client';
+import type { AuditLogEntry, AuditLogListParams } from '@plivra-cms/sdk';
 import { Download } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { useState, type JSX } from 'react';

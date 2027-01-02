@@ -34,7 +34,7 @@ export class SearchController {
   @ApiBearerAuth()
   @Roles(SYSTEM_ROLES.VIEWER, SYSTEM_ROLES.EDITOR, SYSTEM_ROLES.ADMIN, SYSTEM_ROLES.SUPER_ADMIN)
   @ApiOperation({
-    summary: 'Full-text search via Meilisearch',
+    summary: 'Full-text search via Meilisearch (requires plivra-plugin-meilisearch)',
   })
   async search(@Query() query: SearchQueryDto): Promise<SearchResponse> {
     const { q, type } = query;
@@ -42,7 +42,10 @@ export class SearchController {
     const masterKey = process.env['MEILISEARCH_MASTER_KEY'];
 
     if (!host || !masterKey) {
-      throw new HttpException('Search is not configured.', HttpStatus.SERVICE_UNAVAILABLE);
+      throw new HttpException(
+        'Search is not configured. Install plivra-plugin-meilisearch.',
+        HttpStatus.SERVICE_UNAVAILABLE,
+      );
     }
 
     const prefix = process.env['MEILISEARCH_INDEX_PREFIX'] ?? 'plivra_';

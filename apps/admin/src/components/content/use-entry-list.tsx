@@ -2,7 +2,7 @@
 
 import { useToast } from '@/components/ui/use-toast';
 import { useApiClient } from '@/lib/session';
-import type { BulkActionResult, ContentEntrySummary, EntryStatus } from '@internal/client';
+import type { BulkActionResult, ContentEntrySummary, EntryStatus } from '@plivra-cms/sdk';
 import { useTranslations } from 'next-intl';
 import { useCallback, useState } from 'react';
 

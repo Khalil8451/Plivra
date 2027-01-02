@@ -2,7 +2,7 @@
 
 import { createApiClient } from '@/lib/api';
 import { useSession } from '@/lib/session';
-import type { PlivraClient } from '@internal/client';
+import type { PlivraClient } from '@plivra-cms/sdk';
 import { useEffect, useState } from 'react';
 
 export interface ApiResource<T> {

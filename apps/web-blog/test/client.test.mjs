@@ -1,6 +1,6 @@
+import { PlivraClient } from '@plivra-cms/sdk';
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { PlivraClient } from '../../../internal/client/index.ts';
 
 function jsonResponse(body, status = 200) {
   return new Response(JSON.stringify(body), {

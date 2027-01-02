@@ -11,7 +11,7 @@ import {
   DialogTitle,
 } from '@/components/ui/dialog';
 import { cn } from '@/lib/utils';
-import type { AssignPermissionsBody, Permission } from '@internal/client';
+import type { AssignPermissionsBody, Permission } from '@plivra-cms/sdk';
 import { Lock } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { useState, type JSX } from 'react';

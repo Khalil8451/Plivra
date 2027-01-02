@@ -3,7 +3,7 @@
 import { adminRoute } from '@/config/env';
 import { createApiClient } from '@/lib/api';
 import type { Session, SessionUser, TokenPair } from '@/types';
-import type { PlivraClient } from '@internal/client';
+import type { PlivraClient } from '@plivra-cms/sdk';
 import {
   createContext,
   useCallback,

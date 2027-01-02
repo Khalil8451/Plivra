@@ -2,7 +2,7 @@
 
 import { Card, CardContent } from '@/components/ui/card';
 import { cn } from '@/lib/utils';
-import type { DashboardStats } from '@internal/client';
+import type { DashboardStats } from '@plivra-cms/sdk';
 import { FileText, Image, PencilLine, Users } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import type { JSX } from 'react';

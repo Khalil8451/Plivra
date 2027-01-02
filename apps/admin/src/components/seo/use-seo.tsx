@@ -7,7 +7,7 @@ import type {
   Redirect,
   SeoScore,
   UpdateRedirectBody,
-} from '@internal/client';
+} from '@plivra-cms/sdk';
 import { useCallback, useEffect, useState } from 'react';
 
 /**

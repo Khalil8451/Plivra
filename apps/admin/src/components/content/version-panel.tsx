@@ -8,7 +8,7 @@ import { Skeleton } from '@/components/ui/skeleton';
 import { createApiClient } from '@/lib/api';
 import { useSession } from '@/lib/session';
 import { cn } from '@/lib/utils';
-import type { ContentEntryVersion, ContentVersionDiff } from '@internal/client';
+import type { ContentEntryVersion, ContentVersionDiff } from '@plivra-cms/sdk';
 import { History } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { useEffect, useState, type JSX } from 'react';
