@@ -10,7 +10,7 @@
   },
   "dependencies": {
     "@plivra-cms/plugin-sdk": "workspace:*",
-    "meilisearch": "^0.60.0"
+    "meilisearch": "^0.64.2"
   },
   "devDependencies": {
     "@types/node": "^26.2.0",
